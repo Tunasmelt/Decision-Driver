@@ -48,7 +48,7 @@ Phase 1 (beta)
 - `apps/api/howsure/ai/usage.py` (planned)
 - `apps/api/howsure/store/decisions.py` (planned)
 - `prompts/decision-analysis/v1.md` (planned)
-- `apps/web/app/decisions/` (planned)
+- `apps/web/app/decisions/**` (planned)
 - `tests/acceptance/test_decision_workspace.py` (planned)
 
 ## Open questions

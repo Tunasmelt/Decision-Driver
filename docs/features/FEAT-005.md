@@ -40,7 +40,7 @@ Phase 1 (beta)
 - `apps/api/howsure/domain/next_action.py` (planned)
 - `apps/api/howsure/jobs/morning.py` (planned)
 - `prompts/daily-plan-reasons/v1.md` (planned)
-- `apps/web/app/today/` (planned)
+- `apps/web/app/today/**` (planned)
 - `tests/acceptance/test_daily_plan_and_today.py` (planned)
 
 ## Open questions

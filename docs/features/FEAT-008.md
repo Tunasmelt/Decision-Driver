@@ -37,7 +37,7 @@ Phase 1 (after beta starts)
 - `prompts/pre-mortem/v1.md` (planned)
 - `prompts/next-steps/v1.md` (planned)
 - `prompts/quick-compare/v1.md` (planned)
-- `apps/web/app/decisions/quick/` (planned)
+- `apps/web/app/decisions/quick/**` (planned)
 - `tests/acceptance/test_decision_extras.py` (planned)
 
 ## Open questions

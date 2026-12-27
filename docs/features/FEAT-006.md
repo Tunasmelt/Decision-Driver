@@ -48,7 +48,7 @@ Phase 1 (beta)
 - `apps/api/howsure/integrations/google_calendar.py` (planned)
 - `apps/api/howsure/store/secrets.py` (planned)
 - `apps/api/howsure/jobs/calendar_sync.py` (planned)
-- `apps/web/app/today/timeline/` (planned)
+- `apps/web/app/today/timeline/**` (planned)
 - `tests/acceptance/test_google_calendar.py` (planned)
 
 ## Open questions

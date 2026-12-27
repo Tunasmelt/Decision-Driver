@@ -46,7 +46,7 @@ Phase 1 (beta)
 - `apps/api/howsure/domain/outcomes.py` (planned)
 - `apps/api/howsure/integrations/email.py` (planned)
 - `apps/api/howsure/jobs/checkins.py` (planned)
-- `apps/web/app/check-in/` (planned)
+- `apps/web/app/check-in/**` (planned)
 - `tests/acceptance/test_decide_and_check_in.py` (planned)
 
 ## Open questions

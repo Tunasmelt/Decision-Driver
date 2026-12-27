@@ -28,7 +28,7 @@ Phase 1 (after beta starts)
 
 - `apps/api/howsure/flows/focus.py` (planned)
 - `apps/api/howsure/flows/daily_goals.py` (planned)
-- `apps/web/app/focus/` (planned)
+- `apps/web/app/focus/**` (planned)
 - `tests/acceptance/test_focus_and_daily_goals.py` (planned)
 
 ## Open questions

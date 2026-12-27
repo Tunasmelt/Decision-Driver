@@ -27,8 +27,8 @@ Phase 1 (after beta starts)
 - `apps/api/howsure/flows/chat.py` (planned)
 - `apps/api/howsure/store/search.py` (planned)
 - `prompts/chat/v1.md` (planned)
-- `apps/web/app/chat/` (planned)
-- `apps/web/app/search/` (planned)
+- `apps/web/app/chat/**` (planned)
+- `apps/web/app/search/**` (planned)
 - `tests/acceptance/test_ai_chat_and_search.py` (planned)
 
 ## Open questions

@@ -42,7 +42,7 @@ Tasks are compared on each line in turn, and the first difference decides:
 
 ## Testing
 
-Acceptance tests for all features run with pytest. Tests of the web app drive a real browser through Playwright for Python, so one command proves the API and the web app together. Unit tests use pytest for the API and Vitest for the web app. Tests never call real AI, Google or email services.
+Acceptance tests for all features run with pytest. Tests of the web app drive a real browser through Playwright for Python, so one command proves the API and the web app together. Unit tests use pytest for the API (`tests/unit/api`) and Vitest for the web app (`tests/unit/web`); `.claude/run-unit-tests.mjs` runs both. Tests never call real AI, Google or email services.
 
 ## Quality targets
 

@@ -34,7 +34,7 @@ Phase 1 (after beta starts)
 - `apps/api/howsure/flows/ledger.py` (planned)
 - `apps/api/howsure/domain/calibration.py` (planned)
 - `prompts/insights/v1.md` (planned)
-- `apps/web/app/ledger/` (planned)
+- `apps/web/app/ledger/**` (planned)
 - `tests/acceptance/test_ledger_and_calibration.py` (planned)
 
 ## Open questions

@@ -41,7 +41,7 @@ Phase 1 (after beta starts)
 - `apps/api/howsure/integrations/files.py` (planned)
 - `prompts/quick-add/v1.md` (planned)
 - `prompts/task-breakdown/v1.md` (planned)
-- `apps/web/app/tasks/board/` (planned)
+- `apps/web/app/tasks/board/**` (planned)
 - `tests/acceptance/test_task_extras.py` (planned)
 
 ## Open questions

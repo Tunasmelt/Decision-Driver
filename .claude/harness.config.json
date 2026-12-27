@@ -1,0 +1,173 @@
+{
+  "protected_branches": [
+    "main",
+    "kickoff"
+  ],
+  "docs_globs": [
+    "docs/**",
+    "*.md",
+    ".gitignore",
+    ".loop.json"
+  ],
+  "guarded": [
+    "pytest.ini",
+    "tox.ini",
+    "vitest.config.js",
+    "vitest.config.mjs",
+    "vitest.config.ts",
+    "vitest.config.mts",
+    "vitest.workspace.*",
+    ".github/**"
+  ],
+  "secret_patterns": {},
+  "hard_stops": {
+    "force push": "\\bgit\\b.*\\bpush\\b.*(\\s--force|\\s-\\w*f\\b|\\s\\+\\S)",
+    "push to main": "\\bgit\\b.*\\bpush\\b.*[\\s:/](main|master)\\b",
+    "reset --hard": "\\bgit\\b.*\\breset\\b.*--hard",
+    "git clean": "\\bgit\\b.*\\bclean\\b.*-\\w*f",
+    "delete branch": "\\bgit\\b.*\\bbranch\\b.*(\\s-D\\b|--delete)",
+    "skip hooks": "\\bgit\\b.*--no-verify",
+    "rm -r": "\\brm\\s+(-\\S+\\s+)*(-\\w*[rR]|--recursive)",
+    "database reset or push": "\\bsupabase\\s+db\\s+(push|reset)|\\b(DROP|TRUNCATE)\\s+(TABLE|DATABASE|SCHEMA)\\b",
+    "production deploy": "\\bvercel\\b.*--prod",
+    "publish package": "\\b(npm|pnpm|yarn)\\s+publish\\b|\\btwine\\s+upload\\b",
+    "neon delete, reset or restore": "\\bneon(ctl)?\\b.*\\b(delete|reset|restore)\\b"
+  },
+  "packet_max_bytes": 6144,
+  "return_max_bytes": 2048,
+  "spill_max_bytes": 4096,
+  "lock_stale_min": 30,
+  "return_forbidden": [],
+  "freeze_chmod": true,
+  "roles": {
+    "test-writer": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit",
+        "Bash(python3 -m pytest:*)"
+      ],
+      "evidence": [
+        "failing run per mapped id"
+      ]
+    },
+    "feature-dev": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit",
+        "Bash(python3 -m pytest:*)",
+        "Bash(npx vitest run:*)"
+      ],
+      "evidence": [
+        "passing run"
+      ]
+    },
+    "verifier": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash(git diff:*)",
+        "Bash(git log:*)",
+        "Bash(git show:*)"
+      ],
+      "evidence": [
+        "findings.md"
+      ]
+    },
+    "debugger": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Bash(python3 -m pytest:*)",
+        "Bash(npx vitest run:*)",
+        "Bash(git diff:*)",
+        "Bash(git log:*)",
+        "Bash(git show:*)"
+      ],
+      "evidence": [
+        "diagnosis.md"
+      ]
+    },
+    "reader": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "evidence": [
+        "answer.md"
+      ]
+    }
+  },
+  "test": {
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml={junit}",
+      "{tests}"
+    ],
+    "cwd": ".",
+    "env_allow": [
+      "PATH",
+      "HOME",
+      "TMPDIR",
+      "PLAYWRIGHT_BROWSERS_PATH",
+      "TEST_DATABASE_URL"
+    ],
+    "env_set": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CI": "1",
+      "NO_COLOR": "1"
+    },
+    "acceptance_globs": [
+      "tests/acceptance/**"
+    ],
+    "unit_globs": [
+      "tests/unit/**"
+    ],
+    "unit_paths": [
+      "tests/unit"
+    ],
+    "frozen_extra": [
+      "pytest.ini",
+      "conftest.py",
+      "tests/conftest.py",
+      "tests/acceptance/conftest.py",
+      "vitest.config.js",
+      "vitest.config.mjs",
+      "vitest.config.ts",
+      "vitest.config.mts"
+    ],
+    "invalid_red_pattern": "NameError|ImportError|ModuleNotFoundError|SyntaxError|IndentationError|fixture .* not found",
+    "lockfiles": [
+      "apps/api/uv.lock",
+      "package-lock.json"
+    ],
+    "runtime_probe": [
+      "python3",
+      "--version"
+    ],
+    "timeout_s": 600,
+    "unit_command": [
+      "node",
+      ".claude/run-unit-tests.mjs",
+      "{junit}"
+    ]
+  },
+  "read_max_bytes": 65536,
+  "lock_spawn_min": 3
+}

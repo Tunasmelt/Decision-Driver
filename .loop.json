@@ -1,0 +1,14 @@
+{
+  "work_source": "harness",
+  "docs": ["docs/SPEC.md", "docs/HANDOFF.md"],
+  "checks": {
+    "fast": "node .claude/run-unit-tests.mjs",
+    "full": "node .claude/run-unit-tests.mjs && python3 -m pytest -q tests/acceptance"
+  },
+  "delivery": "pr-per-feature",
+  "auto_merge": false,
+  "freeze": "auto",
+  "caps": { "slices_per_unit": 6, "audit_rounds": 2, "iterations": 20, "ci_fix_attempts": 2 },
+  "progress": "docs/HANDOFF.md",
+  "reviewer": "subagent"
+}

@@ -37,7 +37,7 @@ Phase 1 (beta)
 - `apps/api/howsure/flows/tasks.py` (planned)
 - `apps/api/howsure/domain/ranking.py` (planned)
 - `apps/api/howsure/store/tasks.py` (planned)
-- `apps/web/app/tasks/` (planned)
+- `apps/web/app/tasks/**` (planned)
 - `tests/acceptance/test_core_tasks.py` (planned)
 
 ## Open questions

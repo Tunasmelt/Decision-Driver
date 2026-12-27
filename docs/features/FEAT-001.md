@@ -47,9 +47,9 @@ Phase 1 (beta)
 - `apps/api/howsure/api/account.py` (planned)
 - `apps/api/howsure/flows/account.py` (planned)
 - `apps/api/howsure/store/account.py` (planned)
-- `apps/api/migrations/` (planned)
-- `apps/web/app/(auth)/` (planned)
-- `apps/web/app/settings/` (planned)
+- `apps/api/migrations/**` (planned)
+- `apps/web/app/(auth)/**` (planned)
+- `apps/web/app/settings/**` (planned)
 - `tests/acceptance/test_account_and_access.py` (planned)
 
 ## Open questions
