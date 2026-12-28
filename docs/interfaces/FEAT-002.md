@@ -52,7 +52,7 @@ A Task:
 | Page | Names |
 |---|---|
 | `/tasks` | Link "New Task". A list named "Tasks", one item per Task: a link with its title, a checkbox "Complete <title>", a button "Pin <title>" or "Unpin <title>", and the text "Blocked" and "2/3 done" where they apply. A list named "Show" with the links "Open", "Done", "Dropped" |
-| `/tasks/new` | "Title", "Notes", "Due date", "Due time", "Estimate (minutes)", "Priority" (select: None, 1, 2, 3, 4), "Category", "Status" (select: To do, Doing, Done, Dropped), "Blocked by" (select that adds an open Task; each added one has a button "Remove <title>"), button "Save". Then `/tasks` |
+| `/tasks/new` | "Title", "Notes", "Due date", "Due time", "Estimate (minutes)", "Priority" (select: None, 1, 2, 3, 4), "Category", "Status" (select: To do, Doing, Done, Dropped), "Blocked by" (select of open Tasks, with a button "Add" that adds the chosen one, so that arrow keys never add any; Save also adds one that is chosen but not added yet; each added one has a button "Remove <title>"), button "Save". Then `/tasks` |
 | `/tasks/<id>/edit` | The same form, filled in. Then `/tasks/<id>` |
 | `/tasks/<id>` | Heading with the title, the values that are set, notes shown as formatted markdown. "Blocked by" with the Tasks. A list named "Subtasks" with a checkbox "Complete <title>" each, the text "2/3 done", a field "New Subtask" and a button "Add Subtask". A Subtask's page has no such part. Link "Edit", buttons "Drop" and "Delete" |
 | Delete | A dialog that says how many Subtasks go too ("This also deletes 3 Subtasks."), button "Delete Task". Then `/tasks` |
