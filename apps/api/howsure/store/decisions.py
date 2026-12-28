@@ -1,9 +1,11 @@
-"""Queries for Decisions, their Options, Criteria, scores and analysis items.
+"""Queries for Decisions, their Options, Criteria, scores and analysis items, and for the AI calls.
 
 Each takes the connection of a howsure.store.db transaction, so that a flow decides what happens together.
 """
 
 from collections.abc import Iterable
+from datetime import datetime
+from decimal import Decimal
 from typing import Any, Literal
 from uuid import UUID
 
@@ -11,7 +13,7 @@ from psycopg import Connection, sql
 from psycopg.rows import DictRow
 
 Conn = Connection[DictRow]
-Table = Literal["decisions", "options", "criteria", "analysis_items"]
+Table = Literal["decisions", "options", "criteria", "analysis_items", "ai_calls"]
 
 DECISIONS = (
     "select id, created_at, coalesce(title, objective) as title, objective, deadline, category, importance,"
@@ -135,3 +137,24 @@ def add_analysis_items(conn: Conn, user_id: UUID, option_id: UUID, items: Iterab
     """Each item has `section` and `text`, and a risk also has `likelihood` and `impact`."""
     for position, item in enumerate(items):
         add(conn, "analysis_items", user_id, item | {"option_id": option_id, "position": position})
+
+
+def delete_unedited_analysis_items(conn: Conn, user_id: UUID, option_id: UUID) -> None:
+    """Deletes what AI wrote about the Option and the user left as it was."""
+    conn.execute(
+        "delete from analysis_items where user_id = %s and option_id = %s and not edited",
+        [user_id, option_id],
+    )
+
+
+# AI calls
+
+
+def ai_used_since(conn: Conn, user_id: UUID, day: datetime, month: datetime) -> tuple[int, Decimal]:
+    """The number of calls since `day`, and the dollars since `month`, which started no later."""
+    used = conn.execute(
+        "select count(*) filter (where created_at >= %s) as calls, coalesce(sum(cost_usd), 0) as dollars"
+        " from ai_calls where user_id = %s and created_at >= %s",
+        [day, user_id, month],
+    ).fetchone()
+    return used["calls"], used["dollars"]

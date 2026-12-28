@@ -92,6 +92,17 @@ class Decision(DecisionInShort):
     result: Result
 
 
+class SuggestedCriterion(BaseModel):
+    name: str
+    reason: str
+
+
+class Suggestions(BaseModel):
+    """Drafts. None of them is part of the Decision until the user adds it."""
+
+    suggestions: list[SuggestedCriterion]
+
+
 # What a request holds is checked by the flow, which answers with a sentence for the user.
 
 
@@ -145,6 +156,8 @@ class AnalysisItemChanges(BaseModel):
 router = APIRouter(
     tags=["decisions"], responses={status: {"model": Problem} for status in (401, 404, 422, 503)}
 )
+# 429 comes with Retry-After in seconds.
+AI_PROBLEMS = {status: {"model": Problem} for status in (429, 502)}
 
 
 @contextmanager
@@ -155,6 +168,12 @@ def _refusals_as_answers() -> Iterator[None]:
         raise HTTPException(422, str(error)) from error
     except decisions.DecisionNotFoundError as error:
         raise HTTPException(404, str(error)) from error
+    except decisions.AiLimitError as error:
+        raise HTTPException(429, str(error), {"Retry-After": str(error.retry_after)}) from error
+    except decisions.AiAnswerError as error:
+        raise HTTPException(502, str(error)) from error
+    except decisions.AiUnavailableError as error:
+        raise HTTPException(503, str(error)) from error
     except AccountGoneError as error:
         raise not_signed_in() from error
 
@@ -232,6 +251,22 @@ def set_score(decision_id: UUID, option_id: UUID, criterion_id: UUID, new: NewSc
     """The cell is the user's from then on."""
     with _refusals_as_answers():
         return Decision(**decisions.set_score(user.user_id, decision_id, option_id, criterion_id, new.score))
+
+
+@router.post(
+    "/decisions/{decision_id}/criteria/suggestions", operation_id="suggest_criteria", responses=AI_PROBLEMS
+)
+def suggest_criteria(decision_id: UUID, user: User) -> Suggestions:
+    """AI suggests 1 to 5 Criteria from the objective. Saves none of them."""
+    with _refusals_as_answers():
+        return Suggestions(suggestions=decisions.suggest_criteria(user.user_id, decision_id))
+
+
+@router.post("/decisions/{decision_id}/analysis", operation_id="analyse_decision", responses=AI_PROBLEMS)
+def analyse_decision(decision_id: UUID, user: User) -> Decision:
+    """AI analyses each Option and proposes scores. What the user edited or filled in stays."""
+    with _refusals_as_answers():
+        return Decision(**decisions.analyse(user.user_id, decision_id))
 
 
 @router.patch("/decisions/{decision_id}/analysis/{item_id}", operation_id="update_analysis_item")

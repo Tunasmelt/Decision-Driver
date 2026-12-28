@@ -1,14 +1,18 @@
 """Use cases for Decisions: their Options, Criteria, Scoring Matrix, result and analysis."""
 
+import logging
 import math
+import time
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from datetime import UTC, date
+from datetime import UTC, date, datetime
 from fractions import Fraction
 from typing import Any
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
+from howsure.ai import adapter, usage
 from howsure.domain import scoring
 from howsure.flows import account
 from howsure.flows.tasks import CALENDAR_DATE
@@ -16,8 +20,13 @@ from howsure.store import account as account_store
 from howsure.store import db
 from howsure.store import decisions as store
 
+logger = logging.getLogger(__name__)
+
+FEWEST_OPTIONS = 2
 MOST_OPTIONS = 6
 MOST_CRITERIA = 20
+AI_TRIES = 2
+AI_UNAVAILABLE = "AI is not available right now. Try again later, or go on without it."
 WAIT_NAME = "Do nothing / wait"
 LEVELS = ("low", "medium", "high")
 CHOICES = {
@@ -51,6 +60,22 @@ class DecisionRuleError(Exception):
 
 class DecisionNotFoundError(Exception):
     """The user has no such Decision, or it has no such part. The message is a sentence for the user."""
+
+
+class AiLimitError(Exception):
+    """The user has used up their AI calls. The message is a sentence for the user."""
+
+    def __init__(self, message: str, retry_after: int) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after  # Seconds.
+
+
+class AiAnswerError(Exception):
+    """The AI gave no valid answer, also when asked again. The message is a sentence for the user."""
+
+
+class AiUnavailableError(Exception):
+    """The AI service gave no answer, or isn't set up. The message is a sentence for the user."""
 
 
 # Fields
@@ -325,4 +350,148 @@ def delete_analysis_item(user_id: UUID, decision_id: UUID, item_id: UUID) -> dic
     with _changing(user_id, decision_id) as conn:
         _found(store.get_analysis_item(conn, user_id, decision_id, item_id), "analysis item")
         store.delete(conn, "analysis_items", user_id, item_id)
+        return _opened(conn, user_id, decision_id)
+
+
+# AI. Nothing here keeps a transaction open while the AI service is at work, because that can take a while.
+
+
+def _reserve_ai_call(user_id: UUID, call: adapter.Call) -> UUID:
+    """Counts the call before it is made, with the highest cost it can have.
+
+    A user's calls are counted one after the other, so that two at once can't both be the last one allowed.
+    """
+    with _changing(user_id) as conn:
+        now = datetime.now(UTC)
+        profile = account_store.get_profile(conn, user_id)
+        zone = ZoneInfo(profile["time_zone"] if profile and profile["time_zone"] else "UTC")
+        used = store.ai_used_since(
+            conn, user_id, usage.today(now, zone).start, usage.this_month(now, zone).start
+        )
+        if refusal := usage.refusal(*used, now, zone):
+            raise AiLimitError(refusal.message, refusal.retry_after)
+        values = {"feature": call.feature, "model": call.model, "cost_usd": call.highest_cost}
+        return store.add(conn, "ai_calls", user_id, values | {"created_at": now})
+
+
+def _finish_ai_call(user_id: UUID, call_id: UUID, started: float, values: dict[str, Any]) -> None:
+    duration_ms = round((time.monotonic() - started) * 1000)
+    with db.as_user(user_id) as conn:
+        store.update(conn, "ai_calls", user_id, call_id, values | {"duration_ms": duration_ms})
+
+
+def _ask_ai[T](user_id: UUID, feature: str, data: dict[str, Any], read: Callable[[str | None], T]) -> T:
+    """The answer as `read` returns it. An invalid one is retried once, and every try counts as a call."""
+    # Only the kind of an error is logged: more of it could show the user's texts.
+    try:
+        call = adapter.prepare(feature, data)
+    except adapter.UnavailableError as error:
+        logger.warning("AI is not set up for %s: %s", feature, error)
+        raise AiUnavailableError(AI_UNAVAILABLE) from error
+    for _ in range(AI_TRIES):
+        call_id = _reserve_ai_call(user_id, call)
+        started = time.monotonic()
+        try:
+            reply = adapter.send(call)
+        except adapter.UnavailableError as error:
+            _finish_ai_call(user_id, call_id, started, {"cost_usd": error.cost})
+            logger.warning("AI call %s for %s failed: %s", call_id, feature, error)
+            raise AiUnavailableError(AI_UNAVAILABLE) from error
+        tokens = {"input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens}
+        _finish_ai_call(user_id, call_id, started, tokens | {"cost_usd": reply.cost})
+        try:
+            return read(reply.text)
+        except adapter.InvalidAnswerError as error:
+            logger.warning("AI call %s for %s gave an invalid answer: %s", call_id, feature, error)
+    raise AiAnswerError("The AI's answer could not be used, so nothing was saved. Try again.")
+
+
+def suggest_criteria(user_id: UUID, decision_id: UUID) -> list[dict[str, Any]]:
+    """Saves none of them."""
+    decision = get_decision(user_id, decision_id)
+    names = [criterion["name"] for criterion in decision["criteria"]]
+    data = {field: decision[field] for field in ("title", "objective", "category")} | {"criteria": names}
+    suggestions = _ask_ai(
+        user_id, "criteria-suggestion", data, lambda text: adapter.read_suggestions(text, names)
+    )
+    return [suggestion.model_dump() for suggestion in suggestions]
+
+
+def _analysis_data(
+    decision: dict[str, Any], options: dict[str, dict[str, Any]], criteria: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    about = ("title", "objective", "category", "importance", "reversibility")
+    about_option = ("name", "description", "rough_cost", "rough_time")
+    return {field: decision[field] for field in about} | {
+        "deadline": decision["deadline"] and decision["deadline"].isoformat(),
+        "options": [
+            {"option": key} | {field: option[field] for field in about_option}
+            for key, option in options.items()
+        ],
+        "criteria": [
+            {"criterion": key, "name": criterion["name"], "weight": criterion["weight"]}
+            for key, criterion in criteria.items()
+        ],
+    }
+
+
+def _analysis_items(analysis: adapter.OptionAnalysis) -> list[dict[str, Any]]:
+    texts = [
+        *(("pro", text) for text in analysis.pros),
+        *(("con", text) for text in analysis.cons),
+        *(("risk", risk) for risk in analysis.risks),
+        ("short_term", analysis.short_term),
+        ("long_term", analysis.long_term),
+        ("cost_benefit", analysis.cost_benefit),
+        *(("question", text) for text in analysis.questions),
+    ]
+    return [
+        {"section": section} | ({"text": item} if isinstance(item, str) else item.model_dump())
+        for section, item in texts
+    ]
+
+
+def analyse(user_id: UUID, decision_id: UUID) -> dict[str, Any]:
+    """Replaces what AI wrote about these Options. What the user edited or filled in stays."""
+    decision = get_decision(user_id, decision_id)
+    if len(decision["options"]) < FEWEST_OPTIONS:
+        raise DecisionRuleError(
+            f"An analysis needs at least {FEWEST_OPTIONS} Options."
+            ' "Do nothing / wait" counts as one while it is on.'
+        )
+    options = {f"option_{n}": option for n, option in enumerate(decision["options"], 1)}
+    criteria = {f"criterion_{n}": criterion for n, criterion in enumerate(decision["criteria"], 1)}
+    analysed = _ask_ai(
+        user_id,
+        "decision-analysis",
+        _analysis_data(decision, options, criteria),
+        lambda text: adapter.read_analysis(text, list(options), list(criteria)),
+    )
+    with _changing(user_id, decision_id) as conn:
+        # The user may have changed the Decision while the AI was at work.
+        option_ids = {option["id"] for option in store.list_options(conn, user_id, decision_id)}
+        criterion_ids = {criterion["id"] for criterion in store.list_criteria(conn, user_id, decision_id)}
+        filled_by_user = {
+            (cell["option_id"], cell["criterion_id"])
+            for cell in store.list_scores(conn, user_id, decision_id)
+            if cell["by"] == "user"
+        }
+        for analysis in analysed:
+            option_id = options[analysis.option]["id"]
+            if option_id not in option_ids:
+                continue
+            store.delete_unedited_analysis_items(conn, user_id, option_id)
+            store.add_analysis_items(conn, user_id, option_id, _analysis_items(analysis))
+            for proposed in analysis.scores:
+                criterion_id = criteria[proposed.criterion]["id"]
+                if criterion_id in criterion_ids and (option_id, criterion_id) not in filled_by_user:
+                    store.set_score(
+                        conn,
+                        user_id,
+                        option_id,
+                        criterion_id,
+                        proposed.score,
+                        by="ai",
+                        reason=proposed.reason,
+                    )
         return _opened(conn, user_id, decision_id)
