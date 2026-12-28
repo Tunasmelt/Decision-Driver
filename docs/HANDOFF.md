@@ -22,16 +22,17 @@ Before FEAT-001's tests are written:
 Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.
 
 <!-- auto:start -->
-Updated: 2026-12-28T13:00:23.988Z
-Branch: feat/feat-002
+Updated: 2026-12-28T13:04:48.474Z
+Branch: feat/feat-003
 Last commits:
+- fbbff2e FEAT-003: agree the interface
 - b870f3c FEAT-003: record what blocks the start
 - e8f0826 FEAT-002: fix the audit findings
-- d7eaf96 FEAT-002: Blocked by gets an Add button
 Features:
 - FEAT-001: verified (baseline FEAT-001-b1). Next: brief FEAT-001 verifier (audit), then the human runs accept FEAT-001
 - FEAT-002: verified (baseline FEAT-002-b1). Next: brief FEAT-002 verifier (audit), then the human runs accept FEAT-002
-Active run: FEAT-002-feature-dev-010 (returned)
+- FEAT-003: red-running. Next: record-red FEAT-003 (after the test-writer returns)
+Active run: FEAT-003-test-writer-011 (running)
 <!-- auto:end -->
 
 ## FEAT-001, 2026-12-28
