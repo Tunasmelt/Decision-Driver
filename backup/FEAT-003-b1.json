@@ -1,0 +1,216 @@
+{
+  "baseline_id": "FEAT-003-b1",
+  "feature": "FEAT-003",
+  "contract_hash": "d32454e025459aff741091828d456eb649a0145ca891999d17f701801dbe8008",
+  "created": "2026-12-28T13:14:30.055Z",
+  "tests": [
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_013_a_saved_decision_is_open_and_returns_the_same_values_when_opened_again",
+      "ids": [
+        "REQ-013.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_013_b_decision_without_a_title_or_an_objective_is_rejected_with_a_message",
+      "ids": [
+        "REQ-013.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_014_a_new_decision_starts_with_do_nothing_wait_switched_on",
+      "ids": [
+        "REQ-014.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_014_b_analysis_with_fewer_than_2_options_is_refused_and_do_nothing_wait_counts_while_on",
+      "ids": [
+        "REQ-014.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_014_c_seventh_option_is_rejected_and_do_nothing_wait_counts_while_on",
+      "ids": [
+        "REQ-014.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_015_a_suggested_criteria_are_drafts_until_the_user_accepts_them",
+      "ids": [
+        "REQ-015.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_015_b_weight_outside_1_to_5_is_rejected",
+      "ids": [
+        "REQ-015.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_016_a_valid_ai_answer_shows_every_section_for_every_option",
+      "ids": [
+        "REQ-016.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_016_b_any_single_item_can_be_edited_and_deleted_and_stays_so_after_reloading",
+      "ids": [
+        "REQ-016.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_016_c_invalid_ai_answer_is_retried_once_and_a_second_one_gives_an_error_and_saves_nothing",
+      "ids": [
+        "REQ-016.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_017_a_weights_5_and_3_with_scores_4_and_2_give_exactly_65",
+      "ids": [
+        "REQ-017.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_017_b_changing_a_weight_or_a_cell_updates_the_option_score_without_an_ai_call",
+      "ids": [
+        "REQ-017.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_017_c_cell_edited_by_the_user_is_marked_and_not_overwritten_when_analysis_runs_again",
+      "ids": [
+        "REQ-017.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_018_a_sensitivity_fixture_lists_exactly_the_documented_weight_changes",
+      "ids": [
+        "REQ-018.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_REQ_018_b_workspace_says_so_when_no_single_weight_change_changes_the_winner",
+      "ids": [
+        "REQ-018.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_EC_1_options_that_tie_for_the_highest_option_score_are_shown_as_tied_without_a_winner",
+      "ids": [
+        "EC-1"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_EC_2_option_with_an_empty_cell_has_no_option_score_and_the_empty_cell_is_pointed_out",
+      "ids": [
+        "EC-2"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_EC_3_without_ai_the_user_can_still_reach_a_decision_by_hand",
+      "ids": [
+        "EC-3"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_EC_4_after_30_ai_calls_today_or_3_dollars_this_month_the_next_is_refused_until_it_says",
+      "ids": [
+        "EC-4"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_decision_workspace::test_EC_5_text_that_reads_like_an_instruction_changes_neither_the_shape_nor_reaches_other_data",
+      "ids": [
+        "EC-5"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: creating a Decision: 404 {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    }
+  ],
+  "files": {
+    "conftest.py": null,
+    "pytest.ini": "183d1cda78ab02e6d1135fd83a3d70e43f02891dd6f9e504387005036c02ddc0",
+    "tests/acceptance/conftest.py": "8febfe3ba299b8d7bc9e45ef6ba83e4237cdd5b30813fbc8bb0b2524ff5fdaad",
+    "tests/acceptance/test_decision_workspace.py": "d5ff7adc174417a59d8cae89a1660d894b9edb4a9ec69d0d2dae7ab3c30f51df",
+    "tests/conftest.py": null,
+    "vitest.config.js": null,
+    "vitest.config.mjs": null,
+    "vitest.config.mts": "9ff7e70c79b4edbfb191a41eb933ec212298498717c3a58ff43c67a0ecc83222",
+    "vitest.config.ts": null
+  },
+  "frozen_hash": "4a917b16b220abb5cd8c75fa21b4a81ed5afa21be2e4b79aead0e96f516e1279",
+  "meta": {
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-003-red-1798463659140/junit.xml tests/acceptance/test_decision_workspace.py",
+    "cwd": ".",
+    "exit": 1,
+    "ran_at": "2026-12-28T13:14:30.055Z",
+    "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,0744588f651511a4893fdf440f0b4bd789f9271e2e932356dbaccf0223be4272",
+    "runtime": "Python 3.14.6",
+    "parser": "junit-v1",
+    "junit": ".harness/out/FEAT-003-red-1798463659140/junit.xml",
+    "log": ".harness/out/FEAT-003-red-1798463659140/stdout.txt",
+    "files": [
+      "tests/acceptance/test_decision_workspace.py"
+    ]
+  },
+  "review": "failure reason: review",
+  "_seal": "24feccd4fb3b850053c9ec592b91ac811dedfe190404531a21fb0ef4e3f67a69"
+}
