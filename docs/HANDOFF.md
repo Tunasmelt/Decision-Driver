@@ -22,16 +22,16 @@ Before FEAT-001's tests are written:
 Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.
 
 <!-- auto:start -->
-Updated: 2026-12-28T12:53:41.056Z
+Updated: 2026-12-28T13:00:23.988Z
 Branch: feat/feat-002
 Last commits:
+- b870f3c FEAT-003: record what blocks the start
+- e8f0826 FEAT-002: fix the audit findings
 - d7eaf96 FEAT-002: Blocked by gets an Add button
-- 0ab9532 FEAT-002: Task list, form and Task page
-- 0d465b9 FEAT-002: ranking, tasks table and tasks API
 Features:
 - FEAT-001: verified (baseline FEAT-001-b1). Next: brief FEAT-001 verifier (audit), then the human runs accept FEAT-001
 - FEAT-002: verified (baseline FEAT-002-b1). Next: brief FEAT-002 verifier (audit), then the human runs accept FEAT-002
-Active run: FEAT-002-feature-dev-010 (running)
+Active run: FEAT-002-feature-dev-010 (returned)
 <!-- auto:end -->
 
 ## FEAT-001, 2026-12-28
@@ -54,3 +54,5 @@ Active run: FEAT-002-feature-dev-010 (running)
 - Waiting for Harris: the navigation doesn't mark "Tasks" on Task pages, and a form is lost when the Sign-in Session ends before Save. Both are in `components/shell`, outside FEAT-002's Paths.
 
 BLOCKED, 2026-12-28: FEAT-003 needs files outside its Paths. REQ-015 (AI suggests Criteria) is a small job with its own prompt, but Paths list only `prompts/decision-analysis/v1.md`. PHASES.md also asks for an eval set of at least 15 cases per AI use, and no Path holds one. Proposed: add `prompts/criteria-suggestion/v1.md` and `evals/**`. Waiting for Harris.
+
+Unblocked, 2026-12-28: Harris approved both paths, and they are in FEAT-003.
