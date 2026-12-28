@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
+import { AppShell } from "@/components/shell/app-shell";
+
+export const metadata: Metadata = { title: "Today" };
+
 export default function TodayPage() {
   return (
-    <main>
-      <h1>Today</h1>
-    </main>
+    <AppShell title="Today">
+      <p className="text-muted">Nothing planned yet.</p>
+    </AppShell>
   );
 }

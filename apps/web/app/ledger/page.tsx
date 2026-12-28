@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
+import { AppShell } from "@/components/shell/app-shell";
+
+export const metadata: Metadata = { title: "Ledger" };
+
 export default function LedgerPage() {
   return (
-    <main>
-      <h1>Ledger</h1>
-    </main>
+    <AppShell title="Ledger">
+      <p className="text-muted">No past Decisions yet.</p>
+    </AppShell>
   );
 }

@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
+import { AppShell } from "@/components/shell/app-shell";
+
+export const metadata: Metadata = { title: "Tasks" };
+
 export default function TasksPage() {
   return (
-    <main>
-      <h1>Tasks</h1>
-    </main>
+    <AppShell title="Tasks">
+      <p className="text-muted">No Tasks yet.</p>
+    </AppShell>
   );
 }
