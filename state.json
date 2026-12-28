@@ -1,7 +1,7 @@
 {
   "features": {
     "FEAT-001": {
-      "state": "frozen",
+      "state": "verified",
       "baseline_id": "FEAT-001-b1",
       "history": [
         {
@@ -21,18 +21,32 @@
           "from": "red-recorded",
           "to": "frozen",
           "note": "frozen FEAT-001-b1"
+        },
+        {
+          "ts": "2026-12-28T11:50:37.828Z",
+          "note": "brief feature-dev"
+        },
+        {
+          "ts": "2026-12-28T11:59:06.339Z",
+          "note": "brief feature-dev"
+        },
+        {
+          "ts": "2026-12-28T12:13:54.668Z",
+          "from": "frozen",
+          "to": "verified",
+          "note": "verified at 907499d"
         }
       ]
     }
   },
   "active_run": {
-    "run_id": "FEAT-001-test-writer-001",
+    "run_id": "FEAT-001-feature-dev-003",
     "feature": "FEAT-001",
-    "role": "test-writer",
+    "role": "feature-dev",
     "status": "returned",
-    "agent_id": "a5322037ac83285e7",
-    "ts": "2026-12-28T11:41:48.577Z"
+    "agent_id": "a3f333e4862d00a59",
+    "ts": "2026-12-28T11:59:06.340Z"
   },
-  "runs": 1,
-  "_seal": "926dcdcfe3b41d81fb90e841aee9e0dd8733320982735e4798cc1afdf8869479"
+  "runs": 3,
+  "_seal": "b95830ff8714878d1a9a5e11b99507c3af05eac9fe3cb6b79092a470c96b2459"
 }
