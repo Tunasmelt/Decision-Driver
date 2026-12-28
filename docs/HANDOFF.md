@@ -20,3 +20,15 @@ Before FEAT-001's tests are written:
 ## Spec changes, 2026-12-28
 
 Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.
+
+<!-- auto:start -->
+Updated: 2026-12-28T11:44:14.696Z
+Branch: feat/feat-001
+Last commits:
+- 6abfa90 FEAT-001: scaffold the API, the web app and shared test fixtures
+- 23db974 spec: four approved changes
+- 61481a6 kickoff: harness
+Features:
+- FEAT-001: red-running. Next: record-red FEAT-001 (after the test-writer returns)
+Active run: FEAT-001-test-writer-001 (running)
+<!-- auto:end -->
