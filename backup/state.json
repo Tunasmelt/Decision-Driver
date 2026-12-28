@@ -1,0 +1,38 @@
+{
+  "features": {
+    "FEAT-001": {
+      "state": "frozen",
+      "baseline_id": "FEAT-001-b1",
+      "history": [
+        {
+          "ts": "2026-12-28T11:41:48.577Z",
+          "from": "draft",
+          "to": "red-running",
+          "note": "brief test-writer"
+        },
+        {
+          "ts": "2026-12-28T11:50:13.305Z",
+          "from": "red-running",
+          "to": "red-recorded",
+          "note": "baseline candidate FEAT-001-b1"
+        },
+        {
+          "ts": "2026-12-28T11:50:15.286Z",
+          "from": "red-recorded",
+          "to": "frozen",
+          "note": "frozen FEAT-001-b1"
+        }
+      ]
+    }
+  },
+  "active_run": {
+    "run_id": "FEAT-001-test-writer-001",
+    "feature": "FEAT-001",
+    "role": "test-writer",
+    "status": "returned",
+    "agent_id": "a5322037ac83285e7",
+    "ts": "2026-12-28T11:41:48.577Z"
+  },
+  "runs": 1,
+  "_seal": "926dcdcfe3b41d81fb90e841aee9e0dd8733320982735e4798cc1afdf8869479"
+}
