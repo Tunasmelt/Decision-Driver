@@ -56,7 +56,7 @@ export function TaskList({ show }: { show: Show }) {
   if (!answer?.data || !profile) return <Loading problem={answer?.problem} retry={retry} />;
   const { data: tasks, now } = answer.data;
   return (
-    <div ref={list} tabIndex={-1} className="outline-none">
+    <div ref={list} tabIndex={-1}>
       {tasks.length === 0 ? (
         <p className="text-muted">{none[show]}</p>
       ) : (

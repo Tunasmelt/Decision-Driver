@@ -25,6 +25,7 @@ const control = (form: HTMLFormElement, name: string) => form.elements.namedItem
 function read(form: HTMLFormElement, blockers: TaskInShort[]): { values: Values; problems: Problems } {
   const text = (name: string) => control(form, name).value.trim();
   const estimate = text("estimate_minutes");
+  const notAddedYet = text("blocker");
   const values: Values = {
     title: text("title"),
     notes: text("notes") ? control(form, "notes").value : null,
@@ -34,7 +35,7 @@ function read(form: HTMLFormElement, blockers: TaskInShort[]): { values: Values;
     priority: Number(text("priority")) || null,
     category: text("category") || null,
     status: text("status") as Status,
-    blocked_by: blockers.map(({ id }) => id),
+    blocked_by: [...blockers.map(({ id }) => id), ...(notAddedYet ? [notAddedYet] : [])],
   };
   const problems: Problems = {};
   if (!values.title) problems.title = "Enter a title for the Task.";
@@ -166,39 +167,51 @@ function BlockedBy({
   setBlockers: (blockers: TaskInShort[]) => void;
 }) {
   const { answer, retry } = useAnswer(loadOpenTasks);
-  const group = useRef<HTMLDivElement>(null);
+  const select = useRef<HTMLSelectElement>(null);
+  const [said, setSaid] = useState("");
   const choices = (answer?.data ?? []).filter(
     ({ id }) => id !== taskId && !blockers.some((blocker) => blocker.id === id),
   );
-  const prompt = !answer ? "Loading…" : choices.length > 0 ? "Add a Task" : "No open Task to add";
+  const prompt = !answer ? "Loading…" : choices.length > 0 ? "Choose a Task" : "No open Task to add";
+
+  function add() {
+    const chosen = choices.find(({ id }) => id === select.current?.value);
+    if (!chosen) return select.current?.focus();
+    // The added Task is no longer a choice, so the select goes back to its first option.
+    setBlockers([...blockers, chosen]);
+    setSaid(`Added ${chosen.title}`);
+  }
 
   function remove(id: string) {
     setBlockers(blockers.filter((blocker) => blocker.id !== id));
+    setSaid("");
     // The pressed button goes away with its Task.
-    group.current?.querySelector("select")?.focus();
+    select.current?.focus();
   }
 
   return (
-    <div ref={group} className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <Field label="Blocked by" problem={answer?.problem}>
         {(props) => (
-          <select
-            {...props}
-            value=""
-            onChange={(event) => {
-              const added = choices.find(({ id }) => id === event.target.value);
-              if (added) setBlockers([...blockers, added]);
-            }}
-          >
-            <option value="">{answer?.problem ? "" : prompt}</option>
-            {choices.map(({ id, title }) => (
-              <option key={id} value={id}>
-                {title}
-              </option>
-            ))}
-          </select>
+          <div className="flex gap-2">
+            {/* Choosing adds nothing yet: arrow keys choose every Task they pass. */}
+            <select {...props} ref={select} name="blocker">
+              <option value="">{answer?.problem ? "" : prompt}</option>
+              {choices.map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
+            </select>
+            <Button className="shrink-0" onClick={add}>
+              Add
+            </Button>
+          </div>
         )}
       </Field>
+      <p role="status" className="sr-only">
+        {said}
+      </p>
       {answer?.problem && (
         <Button className="self-start" onClick={retry}>
           Try again

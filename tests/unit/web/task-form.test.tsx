@@ -116,6 +116,8 @@ test("a failed save says why and keeps everything that was typed", async () => {
   type("Title", "Paint");
   type("Notes", "Two coats");
   type("Blocked by", "date");
+  fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  type("Blocked by", "venue");
   const failures = [
     [() => Promise.reject(new TypeError("fetch failed")), UNREACHABLE],
     [() => refused("A Task in the blocked-by list doesn't exist."), "A Task in the blocked-by list doesn't exist."],
@@ -126,6 +128,7 @@ test("a failed save says why and keeps everything that was typed", async () => {
     expect(await screen.findByText(message)).toBeTruthy();
     expect([field("Title").value, field("Notes").value]).toEqual(["Paint", "Two coats"]);
     expect(screen.getByRole("button", { name: "Remove Pick a date" })).toBeTruthy();
+    expect(field("Blocked by").value).toBe("venue");
   }
   expect(replace).not.toHaveBeenCalled();
 });
@@ -150,6 +153,7 @@ test("editing shows the saved values and sends only what changed", async () => {
 
   type("Due time", "");
   type("Blocked by", "date");
+  fireEvent.click(screen.getByRole("button", { name: "Add" }));
   fireEvent.click(screen.getByRole("button", { name: "Remove Ask for a quote" }));
   expect(document.activeElement).toBe(field("Blocked by"));
   save();
@@ -160,6 +164,42 @@ test("editing shows the saved values and sends only what changed", async () => {
       { params: { path: { task_id: "venue" } }, body: { due_time: null, blocked_by: ["date"] } },
     ],
   ]);
+});
+
+test("choosing a Task adds nothing until Add is pressed, and then it is said aloud", async () => {
+  render(<TaskForm />);
+  await screen.findByRole("option", { name: "Pick a date" });
+  const add = () => fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  const said = () => screen.getByRole("status").textContent;
+  add();
+  expect(document.activeElement).toBe(field("Blocked by"));
+
+  type("Blocked by", "venue");
+  type("Blocked by", "date");
+  expect(screen.queryByRole("button", { name: /^Remove/ })).toBeNull();
+  expect(said()).toBe("");
+
+  add();
+  expect(screen.getAllByRole("button", { name: /^Remove/ })).toHaveLength(1);
+  expect(screen.getByRole("button", { name: "Remove Pick a date" })).toBeTruthy();
+  expect(said()).toBe("Added Pick a date");
+  expect(field("Blocked by").value).toBe("");
+
+  // Emptied, so that adding the same Task again is a change that is said again.
+  fireEvent.click(screen.getByRole("button", { name: "Remove Pick a date" }));
+  expect(said()).toBe("");
+});
+
+test("Save sends the added Tasks and the one that is chosen but not added yet", async () => {
+  render(<TaskForm />);
+  await screen.findByRole("option", { name: "Pick a date" });
+  type("Title", "Paint");
+  type("Blocked by", "venue");
+  fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  type("Blocked by", "date");
+  save();
+  await vi.waitFor(() => expect(replace).toHaveBeenCalledWith("/tasks"));
+  expect(POST.mock.calls[0][1].body.blocked_by).toEqual(["venue", "date"]);
 });
 
 test("when the open Tasks can't be loaded, the rest of the form still works", async () => {
