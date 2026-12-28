@@ -52,3 +52,5 @@ Active run: FEAT-002-feature-dev-010 (running)
 - Left as they are: a due time in the hour that a clock change skips comes back an hour later; the delete dialog counts the Subtasks known when the page was loaded.
 - Ranking line 6 (estimate fits the free time) never changes the order, because line 7 (shorter first) already sorts the same way. The spec is unchanged.
 - Waiting for Harris: the navigation doesn't mark "Tasks" on Task pages, and a form is lost when the Sign-in Session ends before Save. Both are in `components/shell`, outside FEAT-002's Paths.
+
+BLOCKED, 2026-12-28: FEAT-003 needs files outside its Paths. REQ-015 (AI suggests Criteria) is a small job with its own prompt, but Paths list only `prompts/decision-analysis/v1.md`. PHASES.md also asks for an eval set of at least 15 cases per AI use, and no Path holds one. Proposed: add `prompts/criteria-suggestion/v1.md` and `evals/**`. Waiting for Harris.
