@@ -1,0 +1,162 @@
+{
+  "baseline_id": "FEAT-002-b1",
+  "feature": "FEAT-002",
+  "contract_hash": "072db2f8a9df4385f942a4a7bb4f9b68beef29f0193568f5c1b0c3f2fce20ccf",
+  "created": "2026-12-28T12:29:35.766Z",
+  "tests": [
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_009_a_task_saved_with_every_field_returns_the_same_values_when_opened_again",
+      "ids": [
+        "REQ-009.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_009_b_done_tasks_are_hidden_by_default_and_appear_with_the_done_filter",
+      "ids": [
+        "REQ-009.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_009_c_task_without_a_title_is_rejected_with_a_message",
+      "ids": [
+        "REQ-009.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_010_a_task_with_2_of_3_subtasks_done_shows_2_of_3_done",
+      "ids": [
+        "REQ-010.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_010_b_completing_every_subtask_leaves_the_parent_status_unchanged",
+      "ids": [
+        "REQ-010.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_010_c_adding_a_subtask_to_a_subtask_is_rejected",
+      "ids": [
+        "REQ-010.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_011_a_task_is_blocked_until_every_blocking_task_is_done_or_dropped",
+      "ids": [
+        "REQ-011.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_011_b_dependency_that_forms_a_cycle_is_rejected_and_nothing_is_saved",
+      "ids": [
+        "REQ-011.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_012_a_pinning_moves_a_task_above_every_unpinned_one_and_unpinning_puts_it_back",
+      "ids": [
+        "REQ-012.a"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_012_b_ranking_fixture_comes_back_in_the_documented_order",
+      "ids": [
+        "REQ-012.b"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=NotImplementedError: the ranking rule is not implemented"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_REQ_012_c_ranking_the_same_tasks_twice_at_the_same_moment_gives_the_same_order",
+      "ids": [
+        "REQ-012.c"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=NotImplementedError: the ranking rule is not implemented"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_EC_1_deleting_a_task_that_blocks_another_unblocks_the_other_task",
+      "ids": [
+        "EC-1"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_EC_2_deleting_a_task_with_subtasks_names_how_many_and_deletes_them_after_confirmation",
+      "ids": [
+        "EC-2"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    },
+    {
+      "key": "tests.acceptance.test_core_tasks::test_EC_3_task_with_no_due_date_and_no_estimate_still_gets_a_place_in_the_ranking",
+      "ids": [
+        "EC-3"
+      ],
+      "outcome": "failure",
+      "set": "new",
+      "detail": "type= message=AssertionError: {\"detail\":\"Not Found\"}&#10;assert 404 == 201&#10; +  where 404 = <Response [404 Not Found]>.status_code"
+    }
+  ],
+  "files": {
+    "conftest.py": null,
+    "pytest.ini": "183d1cda78ab02e6d1135fd83a3d70e43f02891dd6f9e504387005036c02ddc0",
+    "tests/acceptance/conftest.py": "8febfe3ba299b8d7bc9e45ef6ba83e4237cdd5b30813fbc8bb0b2524ff5fdaad",
+    "tests/acceptance/test_core_tasks.py": "c516aae7beeb5f43c7200996b6534d0026fb1602ad56f0f07a086601121f17e0",
+    "tests/conftest.py": null,
+    "vitest.config.js": null,
+    "vitest.config.mjs": null,
+    "vitest.config.mts": "9ff7e70c79b4edbfb191a41eb933ec212298498717c3a58ff43c67a0ecc83222",
+    "vitest.config.ts": null
+  },
+  "frozen_hash": "464ebd846f8725bfb9eacfb62df8bf968f45f346ed98c160f0f76973debf460d",
+  "meta": {
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-002-red-1798460968457/junit.xml tests/acceptance/test_core_tasks.py",
+    "cwd": ".",
+    "exit": 1,
+    "ran_at": "2026-12-28T12:29:35.766Z",
+    "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,0744588f651511a4893fdf440f0b4bd789f9271e2e932356dbaccf0223be4272",
+    "runtime": "Python 3.14.6",
+    "parser": "junit-v1",
+    "junit": ".harness/out/FEAT-002-red-1798460968457/junit.xml",
+    "log": ".harness/out/FEAT-002-red-1798460968457/stdout.txt",
+    "files": [
+      "tests/acceptance/test_core_tasks.py"
+    ]
+  },
+  "review": "failure reason: review",
+  "_seal": "47b5f011c9ae0def46ad71b77dd8811120fa0635b6e9f2a9df2dd6c4d86d55a5"
+}

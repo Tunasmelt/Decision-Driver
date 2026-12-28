@@ -45,16 +45,44 @@
           "note": "brief feature-dev"
         }
       ]
+    },
+    "FEAT-002": {
+      "state": "frozen",
+      "baseline_id": "FEAT-002-b1",
+      "history": [
+        {
+          "ts": "2026-12-28T12:25:14.012Z",
+          "from": "draft",
+          "to": "red-running",
+          "note": "brief test-writer"
+        },
+        {
+          "ts": "2026-12-28T12:29:35.773Z",
+          "from": "red-running",
+          "to": "red-recorded",
+          "note": "baseline candidate FEAT-002-b1"
+        },
+        {
+          "ts": "2026-12-28T12:29:37.889Z",
+          "from": "red-recorded",
+          "to": "frozen",
+          "note": "frozen FEAT-002-b1"
+        },
+        {
+          "ts": "2026-12-28T12:29:42.325Z",
+          "note": "brief feature-dev"
+        }
+      ]
     }
   },
   "active_run": {
-    "run_id": "FEAT-001-feature-dev-005",
-    "feature": "FEAT-001",
+    "run_id": "FEAT-002-feature-dev-007",
+    "feature": "FEAT-002",
     "role": "feature-dev",
-    "status": "returned",
-    "agent_id": "acbed2e301ed51cd8",
-    "ts": "2026-12-28T12:18:13.144Z"
+    "status": "briefed",
+    "agent_id": null,
+    "ts": "2026-12-28T12:29:42.325Z"
   },
-  "runs": 5,
-  "_seal": "9a97cf05f64c00bc74584eb94bdd095104b36a1c012e5079e2a13b14e55a1f4c"
+  "runs": 7,
+  "_seal": "89322f62231f92ed092046e8f47a115d969fef7ef67afc6e7ca635cd8b3132ef"
 }

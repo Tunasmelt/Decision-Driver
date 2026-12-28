@@ -10,9 +10,9 @@
       "runtime": "Python 3.14.6",
       "parser": "junit-v1"
     },
-    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460567779/junit.xml tests/acceptance/test_account_and_access.py",
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460618682/junit.xml tests/acceptance/test_account_and_access.py",
     "exit": 0,
-    "ran_at": "2026-12-28T12:23:22.959Z",
+    "ran_at": "2026-12-28T12:24:13.078Z",
     "results": {
       "REQ-001.a": "pass",
       "REQ-001.b": "pass",
@@ -48,13 +48,13 @@
       "failed": 0,
       "skipped": 0,
       "exit": 0,
-      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460602964/junit-unit.xml",
-      "log": ".harness/out/FEAT-001-verify-1798460602964/stdout-unit.txt"
+      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460653083/junit-unit.xml",
+      "log": ".harness/out/FEAT-001-verify-1798460653083/stdout-unit.txt"
     },
     "green": true,
     "missing_tests": [],
     "review_only": [],
-    "artifact": ".harness/out/FEAT-001-verify-1798460567779/junit.xml"
+    "artifact": ".harness/out/FEAT-001-verify-1798460618682/junit.xml"
   },
-  "_seal": "90db1e7ebe2a74d43a16d605e61583f7478b167bbdb4349e030658d9593ba9ca"
+  "_seal": "336b68d7be0df6b3426b9c021669eec060620959dc17da8a684cc9cdf36b88db"
 }
