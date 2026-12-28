@@ -22,15 +22,16 @@ Before FEAT-001's tests are written:
 Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.
 
 <!-- auto:start -->
-Updated: 2026-12-28T12:18:26.040Z
-Branch: feat/feat-001
+Updated: 2026-12-28T12:53:41.056Z
+Branch: feat/feat-002
 Last commits:
-- 907499d FEAT-001: sign-in pages, settings, navigation, manifest and threat model
-- 7a362b7 FEAT-001: shared colours and web notes
-- 4065740 FEAT-001: database, sign-in check, profile, export and account deletion
+- d7eaf96 FEAT-002: Blocked by gets an Add button
+- 0ab9532 FEAT-002: Task list, form and Task page
+- 0d465b9 FEAT-002: ranking, tasks table and tasks API
 Features:
 - FEAT-001: verified (baseline FEAT-001-b1). Next: brief FEAT-001 verifier (audit), then the human runs accept FEAT-001
-Active run: FEAT-001-feature-dev-005 (running)
+- FEAT-002: verified (baseline FEAT-002-b1). Next: brief FEAT-002 verifier (audit), then the human runs accept FEAT-002
+Active run: FEAT-002-feature-dev-010 (running)
 <!-- auto:end -->
 
 ## FEAT-001, 2026-12-28
@@ -42,3 +43,14 @@ Active run: FEAT-001-feature-dev-005 (running)
 - New tables with user data follow the rules at the top of `apps/api/migrations/0001_account.sql`.
 - Before the beta: a Neon scheduled trigger for `howsure.jobs.google_revoke`; try sign-in, emails and account deletion on real Neon, as tests use a local stand-in; the open rows in `docs/SECURITY.md`.
 - Waiting for Harris: ADR-005, and whether to add a way to resend an expired sign-up link.
+
+## FEAT-002, 2026-12-28
+
+- Built in two slices (ranking and API, then web), audited once, fixed, verified again. `docs/interfaces/FEAT-002.md` is the agreed interface. Its branch is stacked on `feat/feat-001`.
+- `tests/unit/api/test_tasks_in_database.py` tests ownership and concurrent changes against a real throwaway database. Later features with user data should do the same.
+- Every change to Tasks takes `lock_sign_in_account` first, so one user's changes run one after the other.
+- Left as they are: a due time in the hour that a clock change skips comes back an hour later; the delete dialog counts the Subtasks known when the page was loaded.
+- Ranking line 6 (estimate fits the free time) never changes the order, because line 7 (shorter first) already sorts the same way. The spec is unchanged.
+- Waiting for Harris: the navigation doesn't mark "Tasks" on Task pages, and a form is lost when the Sign-in Session ends before Save. Both are in `components/shell`, outside FEAT-002's Paths.
+
+BLOCKED, 2026-12-28: FEAT-003 needs files outside its Paths. REQ-015 (AI suggests Criteria) is a small job with its own prompt, but Paths list only `prompts/decision-analysis/v1.md`. PHASES.md also asks for an eval set of at least 15 cases per AI use, and no Path holds one. Proposed: add `prompts/criteria-suggestion/v1.md` and `evals/**`. Waiting for Harris.
