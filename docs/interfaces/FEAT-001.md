@@ -60,3 +60,15 @@ What the tests call and the code provides. It adds no requirement: the feature f
 
 - Every signed-in page has a navigation landmark with links "Today", "Tasks", "Decisions", "Ledger" and "Settings". A signed-out visitor to any of them lands on `/auth/sign-in`.
 - `apps/web/public/icon-192.png`, `icon-512.png` and `icon-maskable-512.png` already exist for the manifest.
+
+### How the web app works
+
+- **Server side**: `auth` in `apps/web/lib/auth/server.ts`. `proxy.ts` protects `/today`, `/tasks`, `/decisions`, `/ledger` and `/settings` with it. `/`, `/auth/*`, `/api/*`, the manifest and the icons stay public. The browser reaches Neon through `/api/auth/*`.
+- **API calls** come from the browser through `createApiClient()` of `@howsure/api-client` (base URL `/api`, which Next passes on), with both headers. The session id comes from `/api/auth/get-session`. The token comes from `/api/auth/token`: `get-session` may answer from a cached cookie, and then has no `set-auth-jwt` header. Keep the token in memory only and fetch a new one before its 15 minutes are over. After a 401, go to `/auth/sign-in`.
+- **Export** links need those headers too, so they fetch the file and save it. They stay links by role and name.
+- **Sign-up** shows the same page, URL and text whether the email is new or taken. Neither the page nor an error may tell them apart.
+- **Errors** are plain sentences next to what they are about, announced to screen readers, and never clear what was typed.
+- **Time zones**: save the browser's zone when `time_zone` is null. The select always offers the current names `Asia/Kolkata` and `Europe/Berlin`, because Chromium may list only old names such as `Asia/Calcutta`. It also offers the saved value.
+- **Colours** are the utilities in `globals.css` (`bg-page`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `border-field-line`, `bg-accent text-on-accent`, `text-danger`, `bg-danger text-on-danger`). No other colours. Device fonts only.
+- **Layout**: usable at 375 px without sideways scrolling. On a phone the navigation is a bottom bar, on a wide screen a side bar, and only one of them is ever in the accessibility tree. Touch targets are at least 44 px.
+- `<time>` appears on `/settings` only in the Sign-in Sessions list.
