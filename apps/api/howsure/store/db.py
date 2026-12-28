@@ -1,4 +1,4 @@
-"""Postgres access. Every query runs with the user's identity set, under a role that row-level security binds."""
+"""Postgres access, under a role that row-level security binds: as one user, or as nobody."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager

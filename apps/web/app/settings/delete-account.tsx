@@ -41,6 +41,10 @@ export function DeleteAccount() {
       <dialog
         ref={dialog}
         aria-labelledby={headingId}
+        // Once deletion is sent it can't be cancelled, so nothing may look as if it was. Chrome closes on a
+        // second Escape even when onCancel says no, so it needs closedby. Other browsers may not know closedby.
+        closedby={busy ? "none" : undefined}
+        onCancel={(event) => busy && event.preventDefault()}
         onClose={() => setProblem(undefined)}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-surface p-6 text-ink backdrop:bg-ink/40 dark:backdrop:bg-page/80"
       >
@@ -53,7 +57,9 @@ export function DeleteAccount() {
             {(control) => <input {...control} name="confirm_email" type="email" autoComplete="off" />}
           </Field>
           <div className="flex flex-wrap justify-end gap-3">
-            <Button onClick={() => dialog.current?.close()}>Cancel</Button>
+            <Button busy={busy} onClick={() => !busy && dialog.current?.close()}>
+              Cancel
+            </Button>
             <Button type="submit" look="danger" busy={busy}>
               Delete my account
             </Button>

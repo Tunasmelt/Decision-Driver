@@ -22,13 +22,23 @@ Before FEAT-001's tests are written:
 Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.
 
 <!-- auto:start -->
-Updated: 2026-12-28T11:59:55.154Z
+Updated: 2026-12-28T12:18:26.040Z
 Branch: feat/feat-001
 Last commits:
+- 907499d FEAT-001: sign-in pages, settings, navigation, manifest and threat model
 - 7a362b7 FEAT-001: shared colours and web notes
 - 4065740 FEAT-001: database, sign-in check, profile, export and account deletion
-- f401e7e FEAT-001: lock the acceptance tests
 Features:
-- FEAT-001: frozen (baseline FEAT-001-b1). Next: brief FEAT-001 feature-dev, commit, then verify FEAT-001
-Active run: FEAT-001-feature-dev-003 (running)
+- FEAT-001: verified (baseline FEAT-001-b1). Next: brief FEAT-001 verifier (audit), then the human runs accept FEAT-001
+Active run: FEAT-001-feature-dev-005 (running)
 <!-- auto:end -->
+
+## FEAT-001, 2026-12-28
+
+- Built in two slices (API, then web), audited once, fixed, verified again. `docs/interfaces/FEAT-001.md` is the agreed interface.
+- New machine: run `bash scripts/dev-setup.sh`. Locked-test records are on the branch `harness-records`. After each lock and each green `verify`, run `bash scripts/backup-locked-tests.sh "<why>"`.
+- After changing API routes, run `npm run api-client`.
+- `apps/web/proxy.ts` lists the sign-in calls that may pass. A feature that needs another one (Google sign-in, for example) adds it there.
+- New tables with user data follow the rules at the top of `apps/api/migrations/0001_account.sql`.
+- Before the beta: a Neon scheduled trigger for `howsure.jobs.google_revoke`; try sign-in, emails and account deletion on real Neon, as tests use a local stand-in; the open rows in `docs/SECURITY.md`.
+- Waiting for Harris: ADR-005, and whether to add a way to resend an expired sign-up link.

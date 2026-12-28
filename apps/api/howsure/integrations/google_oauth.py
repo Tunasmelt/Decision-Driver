@@ -9,6 +9,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from howsure.config import required
 
+KEY_BYTES = 32
 NONCE_BYTES = 12
 
 
@@ -21,7 +22,11 @@ class RevokeFailedError(Exception):
 
 
 def _cipher() -> AESGCM:
-    return AESGCM(base64.b64decode(required("TOKEN_ENCRYPTION_KEY"), validate=True))
+    key = base64.b64decode(required("TOKEN_ENCRYPTION_KEY"), validate=True)
+    # AESGCM would also take 16 or 24 bytes, which is weaker encryption than we promise.
+    if len(key) != KEY_BYTES:
+        raise RuntimeError(f"TOKEN_ENCRYPTION_KEY must be {KEY_BYTES} bytes, in base64")
+    return AESGCM(key)
 
 
 def encrypt_refresh_token(token: str) -> bytes:
@@ -42,6 +47,16 @@ def revoke(token: str) -> None:
         response = httpx.post(required("GOOGLE_REVOKE_URL"), data={"token": token}, timeout=5)
     except httpx.HTTPError as error:
         raise RevokeFailedError(f"Google could not be reached: {type(error).__name__}") from error
-    # 400 means that the token is already invalid, which is what we want.
-    if not response.is_success and response.status_code != 400:
+    if not response.is_success and not _already_invalid(response):
         raise RevokeFailedError(f"Google answered {response.status_code}")
+
+
+def _already_invalid(response: httpx.Response) -> bool:
+    """Google no longer accepts the token, which is what we want. A 400 for any other reason is a failure."""
+    if response.status_code != 400:
+        return False
+    try:
+        body = response.json()
+    except ValueError:
+        return False
+    return isinstance(body, dict) and body.get("error") == "invalid_token"
