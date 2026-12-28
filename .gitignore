@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 coverage/
 .next/
+next-env.d.ts
+*.tsbuildinfo
+.ruff_cache/

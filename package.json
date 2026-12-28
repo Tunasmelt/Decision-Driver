@@ -1,0 +1,24 @@
+{
+  "name": "howsure",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "test:unit": "node .claude/run-unit-tests.mjs",
+    "api-client": "npm run generate -w packages/api-client"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "better-auth": "~1.7.16",
+    "jsdom": "^31.3.0",
+    "pg": "^8.23.1",
+    "vitest": "^5.1.2"
+  }
+}

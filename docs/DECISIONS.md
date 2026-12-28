@@ -31,3 +31,11 @@
 - Context: Users may expect an AI confidence score, or want to correct their Confidence later.
 - Decision: HowSure never shows an AI-made confidence or success probability. The chosen Option, Expected Outcome and Confidence cannot be changed after deciding, only annotated. A change of mind starts a new Decision that replaces the old one.
 - Consequences: The record stays honest and Calibration means something. Typing mistakes cannot be corrected.
+
+## ADR-005: The web app names its Sign-in Session on every API request
+
+- Date: 2026-12-28
+- Status: proposed
+- Context: The API must refuse a revoked Sign-in Session at once, but Neon's token does not say which Sign-in Session it came from and Neon does not allow custom claims.
+- Decision: Each request sends the token and an `X-Sign-In-Session` header. The API checks that this Sign-in Session exists and belongs to the token's user. The audit log stores a keyed hash of the user id, so it stays append-only while account deletion leaves no row with that id.
+- Consequences: Signing out works straight away. Every request reads one extra row. Losing `AUDIT_HASH_KEY` makes old audit rows impossible to link to a user.
