@@ -3,16 +3,16 @@
     "feature_rev": "7e91fe0462ab031bb2a44459666614bd3caa3165",
     "baseline_id": "FEAT-001-b1",
     "frozen_hash": "408cc5af8cd2c3f0a8df636253ee602fe12283613e1a4cee95ba1e1cc667ba16",
-    "source_commit": "907499dc0221d0f9c9769c75bbec3fd4412a1deb",
-    "verified_content_hash": "bfd9eb53caa10e2efebfb0b694e912a4e803b1eb19fbd4dd4f74586d5ad98bfa",
+    "source_commit": "7263732e58d0198858a76daa817e8a4b15f4e795",
+    "verified_content_hash": "1f2e6441a7916405d165dca9c1b9e42a52c6dd47879d72ab1de2c3fb86b21a72",
     "env": {
       "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,5d028c8b1dd1c6ddee95bae830d33e4deb6b34543f38e412da3b5d4dfc47823f",
       "runtime": "Python 3.14.6",
       "parser": "junit-v1"
     },
-    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798459995748/junit.xml tests/acceptance/test_account_and_access.py",
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460567779/junit.xml tests/acceptance/test_account_and_access.py",
     "exit": 0,
-    "ran_at": "2026-12-28T12:13:52.654Z",
+    "ran_at": "2026-12-28T12:23:22.959Z",
     "results": {
       "REQ-001.a": "pass",
       "REQ-001.b": "pass",
@@ -44,17 +44,17 @@
     "unit": {
       "ran": true,
       "ok": true,
-      "passed": 80,
+      "passed": 128,
       "failed": 0,
       "skipped": 0,
       "exit": 0,
-      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460032661/junit-unit.xml",
-      "log": ".harness/out/FEAT-001-verify-1798460032661/stdout-unit.txt"
+      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798460602964/junit-unit.xml",
+      "log": ".harness/out/FEAT-001-verify-1798460602964/stdout-unit.txt"
     },
     "green": true,
     "missing_tests": [],
     "review_only": [],
-    "artifact": ".harness/out/FEAT-001-verify-1798459995748/junit.xml"
+    "artifact": ".harness/out/FEAT-001-verify-1798460567779/junit.xml"
   },
-  "_seal": "146ce9b3e4e37173c24de26ba67b443d9e95f22d0df09de981f566d748964de6"
+  "_seal": "90db1e7ebe2a74d43a16d605e61583f7478b167bbdb4349e030658d9593ba9ca"
 }
