@@ -34,11 +34,12 @@ Tasks are compared on each line in turn, and the first difference decides:
 
 1. Unblocked before blocked
 2. Pinned before not pinned
-3. Due: overdue, today, next 7 days, later, no due date
+3. Overdue, then due today, then everything else
 4. Priority 1 to 4, then no Priority
-5. Estimate that fits the free time available now before one that does not
-6. Shorter estimate first, no estimate last
-7. Older Task first
+5. Due in the next 7 days, then later, then no due date
+6. Estimate that fits the free time available now before one that does not
+7. Shorter estimate first, no estimate last
+8. Older Task first
 
 ## Testing
 

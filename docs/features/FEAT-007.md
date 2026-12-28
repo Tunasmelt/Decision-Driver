@@ -14,7 +14,7 @@ Phase 1 (after beta starts)
 
 - REQ-035.a: For the Calibration fixture, the Brier score and every bucket match the hand-computed values.
 - REQ-035.b: With 9 rated Decisions Calibration is hidden and says how many are still needed; with 10 it is shown with the sample size.
-- REQ-035.c: A Decision counts from its first answered Check-in using its latest Outcome Rating, and is marked "early" until it is `reviewed`.
+- REQ-035.c: A Decision counts from its first Outcome Rating, always using its latest one, and is marked "early" until it is `reviewed` or `archived`.
 - REQ-036.a: Combining filters shows only the Decisions that match all of them.
 - REQ-036.b: The CSV holds exactly the Decisions shown by the current filters.
 - REQ-037.a: Every Insight links to the Decisions it cites, and all of them belong to the user.
@@ -33,6 +33,7 @@ Phase 1 (after beta starts)
 - `apps/api/howsure/api/ledger.py` (planned)
 - `apps/api/howsure/flows/ledger.py` (planned)
 - `apps/api/howsure/domain/calibration.py` (planned)
+- `apps/api/migrations/**` (planned)
 - `prompts/insights/v1.md` (planned)
 - `apps/web/app/ledger/**` (planned)
 - `tests/acceptance/test_ledger_and_calibration.py` (planned)

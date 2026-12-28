@@ -40,7 +40,7 @@ HowSure helps a person choose what to do next, make real decisions, and learn ho
 | Pre-mortem | Stories of how the chosen Option could go badly | Check-in |
 | Next Steps | The Tasks that carry out a Decision | Daily Plan, Next Action |
 | Check-in | A scheduled question about how a Decision turned out | Evening Review |
-| Outcome Rating | The user's 1 to 5 rating at a Check-in; 4 or 5 is a success | Option Score |
+| Outcome Rating | The user's 1 to 5 rating at a Check-in or when replacing a Decision; 4 or 5 is a success | Option Score |
 | Calibration | How well stated Confidence matched outcomes: Brier score and buckets | Scoring Matrix |
 | Ledger | The history of all Decisions with their outcomes | Audit log |
 | Insight | An AI-worded observation that cites the user's own Decisions | Calibration |

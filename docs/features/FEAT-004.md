@@ -37,6 +37,7 @@ Phase 1 (beta)
 - EC-3: A Decision becomes `reviewed` without any answered Check-in: it has no outcome and is left out of Calibration.
 - EC-4: The email job runs twice for the same Check-in: only one email is sent.
 - EC-5: The email provider fails: sending is retried, and the Check-in is still shown as due in the app.
+- EC-6: The user replaces a `decided` Decision: HowSure first asks for an Outcome Rating of the old one, which the user can skip. The latest Outcome Rating it has still counts in Calibration, and with none it is left out.
 
 ## Paths
 
@@ -46,6 +47,7 @@ Phase 1 (beta)
 - `apps/api/howsure/domain/outcomes.py` (planned)
 - `apps/api/howsure/integrations/email.py` (planned)
 - `apps/api/howsure/jobs/checkins.py` (planned)
+- `apps/api/migrations/**` (planned)
 - `apps/web/app/check-in/**` (planned)
 - `tests/acceptance/test_decide_and_check_in.py` (planned)
 

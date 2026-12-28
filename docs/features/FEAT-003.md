@@ -7,7 +7,7 @@ Phase 1 (beta)
 | ID | Requirement | Component |
 |---|---|---|
 | REQ-013 | A user can create a Decision with title, objective, deadline, category (work, money, personal, people, other), importance (low, medium, high) and reversibility (easy, hard, one-way). (PRD: REQ-DEC-001) | COMP-05 |
-| REQ-014 | A Decision has 2 to 6 Options, each with description, rough cost and rough time, plus a "do nothing / wait" Option that can be switched off. (PRD: REQ-DEC-002) | COMP-05 |
+| REQ-014 | A Decision has 2 to 6 Options, each with description, rough cost and rough time. A "do nothing / wait" Option that can be switched off counts as one of them. (PRD: REQ-DEC-002) | COMP-05 |
 | REQ-015 | A user can add Criteria with a weight from 1 to 5, and AI can suggest up to 5 from the objective. (PRD: REQ-DEC-003) | COMP-05 |
 | REQ-016 | AI analyses each Option: pros, cons, risks with likelihood and impact, short-term and long-term impact, a cost-benefit note and unanswered questions. (PRD: REQ-DEC-004) | COMP-08 |
 | REQ-017 | The Scoring Matrix holds a 1 to 5 score for each Option and Criterion; AI proposes scores with a one-line reason and the user can edit any cell. Option Score = sum(weight x score) / sum(weight x 5) x 100, computed in code. (PRD: REQ-DEC-005) | COMP-06 |
@@ -18,8 +18,8 @@ Phase 1 (beta)
 - REQ-013.a: A saved Decision has status `open` and returns the same values when it is opened again.
 - REQ-013.b: A Decision without a title or an objective is rejected with a message.
 - REQ-014.a: A new Decision starts with the "do nothing / wait" Option switched on.
-- REQ-014.b: Asking for analysis with fewer than 2 Options is refused with a message.
-- REQ-014.c: A seventh Option is rejected.
+- REQ-014.b: Asking for analysis with fewer than 2 Options is refused with a message; "do nothing / wait" counts as one while it is on.
+- REQ-014.c: A seventh Option is rejected; "do nothing / wait" counts as one while it is on.
 - REQ-015.a: Suggested Criteria are shown as drafts and are not part of the Decision until the user accepts them.
 - REQ-015.b: A weight outside 1 to 5 is rejected.
 - REQ-016.a: A valid AI answer shows every listed section for every Option.
@@ -47,6 +47,7 @@ Phase 1 (beta)
 - `apps/api/howsure/ai/adapter.py` (planned)
 - `apps/api/howsure/ai/usage.py` (planned)
 - `apps/api/howsure/store/decisions.py` (planned)
+- `apps/api/migrations/**` (planned)
 - `prompts/decision-analysis/v1.md` (planned)
 - `apps/web/app/decisions/**` (planned)
 - `tests/acceptance/test_decision_workspace.py` (planned)

@@ -37,6 +37,7 @@ Phase 1 (after beta starts)
 
 - `apps/api/howsure/flows/preferences.py` (planned)
 - `apps/api/howsure/flows/notifications.py` (planned)
+- `apps/api/migrations/**` (planned)
 - `apps/web/app/onboarding/**` (planned)
 - `apps/web/app/settings/notifications/**` (planned)
 - `tests/acceptance/test_personalisation_and_notifications.py` (planned)

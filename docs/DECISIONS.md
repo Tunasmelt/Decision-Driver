@@ -21,7 +21,7 @@
 - Date: 2026-12-23
 - Status: accepted
 - Context: The PRD counted only `reviewed` Decisions. With a last Check-in at 90 days, nobody would see Calibration during an 8-week beta.
-- Decision: A Decision counts from its first Outcome Rating, always using the latest one, and is marked "early" until it is `reviewed`. An unanswered last Check-in closes the Decision after 14 days. A Decision that was never rated is left out.
+- Decision: A Decision counts from its first Outcome Rating, always using the latest one, and is marked "early" until it is `reviewed`. An unanswered last Check-in closes the Decision after 14 days. A Decision that was never rated is left out. Replacing a Decision asks for an Outcome Rating first, so a regretted choice still counts (added 2026-12-28).
 - Consequences: Calibration can be tested in the beta, but early results may change as later Check-ins are answered.
 
 ## ADR-004: Confidence belongs to the user and is locked after deciding

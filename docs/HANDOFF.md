@@ -17,4 +17,6 @@ Before FEAT-001's tests are written:
 - Tests that need Postgres read its address from `TEST_DATABASE_URL`. Never point it at real data.
 - Build from one clone. Locked-test records live in `.harness/`, which git ignores, so a fresh clone starts from zero.
 
-Not decided yet, ask Harris: ranking order, outcome rating when a Decision is replaced, whether "do nothing" counts in the 2 to 6 Options, adding the PRD's threat model and AI evals to PHASES.md. FEAT-002 to FEAT-012 also don't list `apps/api/migrations/**` in Paths, though most store new data.
+## Spec changes, 2026-12-28
+
+Harris approved all four, and they are in the docs: Priority ranks right after overdue and due today; replacing a Decision asks for an Outcome Rating; "do nothing / wait" counts as an Option; the threat model and AI evals are in PHASES.md. FEAT-002 to FEAT-012 now list the migrations folder in Paths.

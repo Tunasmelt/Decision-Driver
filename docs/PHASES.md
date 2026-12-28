@@ -16,6 +16,8 @@ Goal: about 10 people use the core loop, so Check-in answers start arriving earl
 Before inviting users:
 
 - Every beta feature is verified.
+- `docs/SECURITY.md` holds a threat model for sign-in, row-level security, Google tokens, prompt injection and Check-in links. It is drafted by the end of FEAT-001 and reviewed here.
+- Each AI use in the beta has an eval set of at least 15 cases that passes. Evals run in CI whenever a prompt changes.
 - Privacy policy and terms are published.
 - Check-in emails arrive (SPF and DKIM set up).
 - The Google app is set to "in production". In "testing", calendar access would expire every 7 days.
@@ -32,6 +34,8 @@ Before inviting users:
 Before public launch:
 
 - All 58 REQs are verified.
+- The threat model also covers file uploads, AI chat and Google sign-in.
+- Every AI use has a passing eval set of at least 15 cases.
 - Google has verified the app, which needs a domain you own, a privacy policy and the final product name.
 - AI cost per simulated user per day has been measured.
 
