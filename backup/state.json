@@ -47,7 +47,7 @@
       ]
     },
     "FEAT-002": {
-      "state": "frozen",
+      "state": "verified",
       "baseline_id": "FEAT-002-b1",
       "history": [
         {
@@ -71,18 +71,28 @@
         {
           "ts": "2026-12-28T12:29:42.325Z",
           "note": "brief feature-dev"
+        },
+        {
+          "ts": "2026-12-28T12:37:14.354Z",
+          "note": "brief feature-dev"
+        },
+        {
+          "ts": "2026-12-28T12:49:55.561Z",
+          "from": "frozen",
+          "to": "verified",
+          "note": "verified at 0ab9532"
         }
       ]
     }
   },
   "active_run": {
-    "run_id": "FEAT-002-feature-dev-007",
+    "run_id": "FEAT-002-feature-dev-008",
     "feature": "FEAT-002",
     "role": "feature-dev",
-    "status": "briefed",
-    "agent_id": null,
-    "ts": "2026-12-28T12:29:42.325Z"
+    "status": "returned",
+    "agent_id": "a17347e629c258d01",
+    "ts": "2026-12-28T12:37:14.354Z"
   },
-  "runs": 7,
-  "_seal": "89322f62231f92ed092046e8f47a115d969fef7ef67afc6e7ca635cd8b3132ef"
+  "runs": 8,
+  "_seal": "4e294f4d14b436d093196fe42ad3a99f038614af8cfdfabc853698a328b2f0eb"
 }
