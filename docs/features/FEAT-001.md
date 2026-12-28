@@ -45,11 +45,23 @@ Phase 1 (beta)
 ## Paths
 
 - `apps/api/howsure/api/account.py` (planned)
+- `apps/api/howsure/api/auth.py` (planned)
 - `apps/api/howsure/flows/account.py` (planned)
 - `apps/api/howsure/store/account.py` (planned)
+- `apps/api/howsure/integrations/google_oauth.py` (planned)
+- `apps/api/howsure/jobs/google_revoke.py` (planned)
 - `apps/api/migrations/**` (planned)
 - `apps/web/app/(auth)/**` (planned)
 - `apps/web/app/settings/**` (planned)
+- `apps/web/app/layout.tsx` (planned)
+- `apps/web/app/manifest.ts` (planned)
+- `apps/web/components/shell/**` (planned)
+- `apps/web/proxy.ts` (planned)
+- `apps/web/public/**` (planned)
+- `apps/web/app/today/page.tsx` (planned)
+- `apps/web/app/tasks/page.tsx` (planned)
+- `apps/web/app/decisions/page.tsx` (planned)
+- `apps/web/app/ledger/page.tsx` (planned)
 - `tests/acceptance/test_account_and_access.py` (planned)
 
 ## Open questions

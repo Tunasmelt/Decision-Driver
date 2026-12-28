@@ -1,0 +1,16 @@
+{
+  "name": "@howsure/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "generate": "cd ../../apps/api && uv run --frozen python -m howsure.openapi > ../../packages/api-client/openapi.json && cd - && openapi-typescript openapi.json -o src/schema.ts"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}
