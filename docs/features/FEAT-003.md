@@ -49,6 +49,8 @@ Phase 1 (beta)
 - `apps/api/howsure/store/decisions.py` (planned)
 - `apps/api/migrations/**` (planned)
 - `prompts/decision-analysis/v1.md` (planned)
+- `prompts/criteria-suggestion/v1.md` (planned)
+- `evals/**` (planned)
 - `apps/web/app/decisions/**` (planned)
 - `tests/acceptance/test_decision_workspace.py` (planned)
 
