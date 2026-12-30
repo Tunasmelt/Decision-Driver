@@ -135,18 +135,26 @@
           "from": "frozen",
           "to": "verified",
           "note": "verified at 5b7ebdc"
+        },
+        {
+          "ts": "2026-12-30T05:09:00.755Z",
+          "note": "brief verifier"
+        },
+        {
+          "ts": "2026-12-30T05:12:54.419Z",
+          "note": "brief feature-dev"
         }
       ]
     }
   },
   "active_run": {
-    "run_id": "FEAT-003-feature-dev-015",
+    "run_id": "FEAT-003-feature-dev-017",
     "feature": "FEAT-003",
     "role": "feature-dev",
     "status": "returned",
-    "agent_id": "a458b931a9564cead",
-    "ts": "2026-12-30T04:56:28.984Z"
+    "agent_id": "a84aba95f8e09c265",
+    "ts": "2026-12-30T05:12:54.419Z"
   },
-  "runs": 15,
-  "_seal": "c7c6a7177da39a8fe6f7dc56a06c41294e31cbc1826af819039aab5dbdd40628"
+  "runs": 17,
+  "_seal": "84b6086b32873f1dcd7777bae3d53e5463c45e044caafc93484c7832efb2edfb"
 }

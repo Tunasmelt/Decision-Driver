@@ -3,16 +3,16 @@
     "feature_rev": "7e91fe0462ab031bb2a44459666614bd3caa3165",
     "baseline_id": "FEAT-001-b1",
     "frozen_hash": "408cc5af8cd2c3f0a8df636253ee602fe12283613e1a4cee95ba1e1cc667ba16",
-    "source_commit": "e8f0826a560205707c10ea9cf539f850a52edfa6",
-    "verified_content_hash": "b57303b911bef1a681a56f443fdfad2ba230dc8f8a4b420ed292292a259210a4",
+    "source_commit": "701ff59f2755874ab1abeae2daa6b8addc9f7fa2",
+    "verified_content_hash": "257b0fdd66d6bb6ea0000361185801da7f59a84db049cdce51b48b4a477f00a3",
     "env": {
       "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,0744588f651511a4893fdf440f0b4bd789f9271e2e932356dbaccf0223be4272",
       "runtime": "Python 3.14.6",
       "parser": "junit-v1"
     },
-    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798462732186/junit.xml tests/acceptance/test_account_and_access.py",
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798607992013/junit.xml tests/acceptance/test_account_and_access.py",
     "exit": 0,
-    "ran_at": "2026-12-28T12:59:27.256Z",
+    "ran_at": "2026-12-30T05:20:35.886Z",
     "results": {
       "REQ-001.a": "pass",
       "REQ-001.b": "pass",
@@ -44,32 +44,32 @@
     "unit": {
       "ran": true,
       "ok": true,
-      "passed": 186,
+      "passed": 525,
       "failed": 0,
       "skipped": 0,
       "exit": 0,
-      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798462767262/junit-unit.xml",
-      "log": ".harness/out/FEAT-001-verify-1798462767262/stdout-unit.txt"
+      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798608035894/junit-unit.xml",
+      "log": ".harness/out/FEAT-001-verify-1798608035894/stdout-unit.txt"
     },
     "green": true,
     "missing_tests": [],
     "review_only": [],
-    "artifact": ".harness/out/FEAT-001-verify-1798462732186/junit.xml"
+    "artifact": ".harness/out/FEAT-001-verify-1798607992013/junit.xml"
   },
   "FEAT-002": {
     "feature_rev": "fbd7b0546051689a78849283280199dcdeb8e17c",
     "baseline_id": "FEAT-002-b1",
     "frozen_hash": "464ebd846f8725bfb9eacfb62df8bf968f45f346ed98c160f0f76973debf460d",
-    "source_commit": "e8f0826a560205707c10ea9cf539f850a52edfa6",
-    "verified_content_hash": "b57303b911bef1a681a56f443fdfad2ba230dc8f8a4b420ed292292a259210a4",
+    "source_commit": "701ff59f2755874ab1abeae2daa6b8addc9f7fa2",
+    "verified_content_hash": "257b0fdd66d6bb6ea0000361185801da7f59a84db049cdce51b48b4a477f00a3",
     "env": {
       "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,0744588f651511a4893fdf440f0b4bd789f9271e2e932356dbaccf0223be4272",
       "runtime": "Python 3.14.6",
       "parser": "junit-v1"
     },
-    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-002-verify-1798462772094/junit.xml tests/acceptance/test_core_tasks.py",
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-002-verify-1798608064714/junit.xml tests/acceptance/test_core_tasks.py",
     "exit": 0,
-    "ran_at": "2026-12-28T12:59:48.400Z",
+    "ran_at": "2026-12-30T05:21:27.643Z",
     "results": {
       "REQ-009.a": "pass",
       "REQ-009.b": "pass",
@@ -94,32 +94,32 @@
     "unit": {
       "ran": true,
       "ok": true,
-      "passed": 186,
+      "passed": 525,
       "failed": 0,
       "skipped": 0,
       "exit": 0,
-      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798462767262/junit-unit.xml",
-      "log": ".harness/out/FEAT-001-verify-1798462767262/stdout-unit.txt"
+      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798608035894/junit-unit.xml",
+      "log": ".harness/out/FEAT-001-verify-1798608035894/stdout-unit.txt"
     },
     "green": true,
     "missing_tests": [],
     "review_only": [],
-    "artifact": ".harness/out/FEAT-002-verify-1798462772094/junit.xml"
+    "artifact": ".harness/out/FEAT-002-verify-1798608064714/junit.xml"
   },
   "FEAT-003": {
     "feature_rev": "87505f2dbe1af5148d0a6d84ce46fef889bf9031",
     "baseline_id": "FEAT-003-b1",
     "frozen_hash": "4a917b16b220abb5cd8c75fa21b4a81ed5afa21be2e4b79aead0e96f516e1279",
-    "source_commit": "5b7ebdce279ff7d757f08885febdbc96ae971a39",
-    "verified_content_hash": "509b83749ff27e25835392c41fc5f7b695a0ece89eae9a9415062afcd6ff940d",
+    "source_commit": "701ff59f2755874ab1abeae2daa6b8addc9f7fa2",
+    "verified_content_hash": "257b0fdd66d6bb6ea0000361185801da7f59a84db049cdce51b48b4a477f00a3",
     "env": {
       "lockfile_hash": "04de56b0661ca490115395f0f55a71826d79d834a3549374e8b749d4d14fb9e0,0744588f651511a4893fdf440f0b4bd789f9271e2e932356dbaccf0223be4272",
       "runtime": "Python 3.14.6",
       "parser": "junit-v1"
     },
-    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-003-verify-1798607144938/junit.xml tests/acceptance/test_decision_workspace.py",
+    "command": "python3 -m pytest -q -p no:cacheprovider --junitxml=/home/user/Decision-Driver/.harness/out/FEAT-003-verify-1798608087667/junit.xml tests/acceptance/test_decision_workspace.py",
     "exit": 0,
-    "ran_at": "2026-12-30T05:06:28.809Z",
+    "ran_at": "2026-12-30T05:22:15.237Z",
     "results": {
       "REQ-013.a": "pass",
       "REQ-013.b": "pass",
@@ -150,17 +150,17 @@
     "unit": {
       "ran": true,
       "ok": true,
-      "passed": 513,
+      "passed": 525,
       "failed": 0,
       "skipped": 0,
       "exit": 0,
-      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-003-verify-1798607188818/junit-unit.xml",
-      "log": ".harness/out/FEAT-003-verify-1798607188818/stdout-unit.txt"
+      "command": "node .claude/run-unit-tests.mjs /home/user/Decision-Driver/.harness/out/FEAT-001-verify-1798608035894/junit-unit.xml",
+      "log": ".harness/out/FEAT-001-verify-1798608035894/stdout-unit.txt"
     },
     "green": true,
     "missing_tests": [],
     "review_only": [],
-    "artifact": ".harness/out/FEAT-003-verify-1798607144938/junit.xml"
+    "artifact": ".harness/out/FEAT-003-verify-1798608087667/junit.xml"
   },
-  "_seal": "c5447bac2c6d7493f1d4e0890d4be9b2e51442acb5fee14b537fe83c250b99d5"
+  "_seal": "cade1b7829f776ff017b809b671f53b4ee4b08240b67e51a8f4bfea831983d40"
 }
