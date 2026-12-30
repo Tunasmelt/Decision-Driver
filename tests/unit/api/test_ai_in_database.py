@@ -105,8 +105,8 @@ def calls_of(database, who: Person) -> list[dict]:
 
 def record_calls(database, who: Person, count: int, dollars: str = "0") -> None:
     database.rows(
-        "insert into ai_calls (user_id, feature, model, cost_usd)"
-        " select %s, 'decision-analysis', 'gemini-4-neon', %s::numeric from generate_series(1, %s::int)",
+        "insert into ai_calls (user_id, feature, model, cost_usd, duration_ms)"
+        " select %s, 'decision-analysis', 'gemini-4-neon', %s::numeric, 800 from generate_series(1, %s::int)",
         [who.id, dollars, count],
     )
 
@@ -352,6 +352,19 @@ def test_fewer_than_two_options_are_refused_before_a_call_is_counted(database, p
     assert calls_of(database, sam) == []
 
 
+def test_with_20_criteria_suggestions_are_refused_before_a_call_is_counted(database, person, ai):
+    sam = person()
+    path = f"/{add_decision(sam)['id']}/criteria"  # It has two already.
+    for n in range(17):
+        changed(sam, "POST", path, name=f"Criterion {n}")
+    ai.replies.append(suggested("Light"))
+    assert sam.ask("POST", f"/decisions{path}/suggestions").status_code == 200
+    changed(sam, "POST", path, name="The last")
+    message = assert_problem(sam.ask("POST", f"/decisions{path}/suggestions"), 422)
+    assert "20 Criteria" in message
+    assert len(ai.requests) == len(calls_of(database, sam)) == 1
+
+
 # Limits
 
 
@@ -385,14 +398,28 @@ def test_a_running_call_counts_with_its_highest_cost(database, person, ai):
     during = []
 
     def ask_again_and_answer(request: Request) -> Reply:
-        during.append(sam.ask("POST", f"{path}/criteria/suggestions").status_code)
+        during.append(sam.ask("POST", f"{path}/criteria/suggestions"))
         return generated(analysis(request))
 
     ai.replies += [ask_again_and_answer, suggested("Light")]
     assert sam.ask("POST", f"{path}/analysis").status_code == 200
-    assert during == [429]
+    [refused] = during
+    assert "still running" in assert_problem(refused, 429)
+    assert 0 < int(refused.headers["retry-after"]) <= 120
     # The analysis cost less than was set aside, so there is room again.
     assert sam.ask("POST", f"{path}/criteria/suggestions").status_code == 200
+
+
+def test_a_call_that_never_ended_counts_as_used_once_it_is_too_old_to_be_running(database, person, ai):
+    sam = person()
+    path = f"/decisions/{add_decision(sam)['id']}/criteria/suggestions"
+    record_calls(database, sam, 1, "3")
+    age = "update ai_calls set duration_ms = null, created_at = now() - %s where user_id = %s"
+    database.rows(age, [timedelta(seconds=50), sam.id])
+    assert "still running" in assert_problem(sam.ask("POST", path), 429)
+    database.rows(age, [timedelta(seconds=70), sam.id])
+    assert "$3" in assert_problem(sam.ask("POST", path), 429)
+    assert ai.requests == []
 
 
 def test_there_is_no_retry_once_the_limit_is_reached(database, person, ai):

@@ -226,6 +226,15 @@ test("an analysis that ends after a change shows both, and a second press asks n
   expect(region("Analysis").getByRole("status").textContent).toBe("The analysis is ready.");
 });
 
+test("the Analysis says what stays and that empty scores are filled in", async () => {
+  await open();
+  expect(
+    region("Analysis").getByText(
+      /What you edit and the scores you fill in stay when you analyse again\. Empty scores are filled in\.$/,
+    ),
+  ).toBeTruthy();
+});
+
 test("AI problems are said where the button is, and nothing else changes", async () => {
   await open();
   POST.mockImplementationOnce(() => refused(429, "AI is available again tomorrow."));

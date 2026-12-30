@@ -49,7 +49,7 @@ A Decision:
 
 | Answer | When |
 |---|---|
-| 429, with `Retry-After` in seconds | 30 calls today or $3 this month are used up. `detail` says when AI is available again, in the user's time zone. The day and the month are the user's own |
+| 429, with `Retry-After` in seconds | 30 calls today or $3 this month are used up. `detail` says when AI is available again, in the user's time zone. The day and the month are the user's own. When only calls that are still running are in the way, `detail` says so instead, and `Retry-After` is 120 at most |
 | 502 | The answer was invalid twice. Nothing is saved |
 | 503 | The AI service can't be reached, is too slow, refuses, or isn't set up |
 

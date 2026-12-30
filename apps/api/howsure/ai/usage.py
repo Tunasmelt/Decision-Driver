@@ -1,12 +1,17 @@
 """How much AI a user may use, and when they may use it again. The caller brings the time and what was used."""
 
+import math
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
+from howsure.ai.adapter import FEATURES
+
 CALLS_A_DAY = 30
 DOLLARS_A_MONTH = Decimal(3)
+# As long as two calls can last. One that is older and has no end isn't running: the server may have stopped.
+LONGEST_RUN = timedelta(seconds=2 * max(feature.timeout for feature in FEATURES.values()))
 
 
 class Period(NamedTuple):
@@ -37,15 +42,24 @@ def this_month(now: datetime, zone: ZoneInfo) -> Period:
     return Period(_start_of(first, zone), _start_of(next_first, zone))
 
 
-def refusal(calls_today: int, dollars_this_month: Decimal, now: datetime, zone: ZoneInfo) -> Refusal | None:
-    """Why the next AI call is refused, or None if it is allowed. The month ends no earlier than the day."""
-    if dollars_this_month >= DOLLARS_A_MONTH:
+def refusal(
+    calls_today: int, dollars_this_month: Decimal, dollars_running: Decimal, now: datetime, zone: ZoneInfo
+) -> Refusal | None:
+    """Why the next AI call is refused, or None if it is allowed. The month ends no earlier than the day.
+
+    `dollars_running` is the part of the month's dollars that is set aside for calls that are still running.
+    They can cost less in the end, but each stays one of the day's calls.
+    """
+    if dollars_this_month - dollars_running >= DOLLARS_A_MONTH:
         reason, again = (
             f"You have used your ${DOLLARS_A_MONTH} of AI for this month.",
             this_month(now, zone).end,
         )
     elif calls_today >= CALLS_A_DAY:
         reason, again = f"You have used your {CALLS_A_DAY} AI calls for today.", today(now, zone).end
+    elif dollars_this_month >= DOLLARS_A_MONTH:
+        message = "An AI call is still running. Try again when it ends."
+        return Refusal(message, math.ceil(LONGEST_RUN.total_seconds()))
     else:
         return None
     local = again.astimezone(zone)

@@ -150,11 +150,17 @@ def delete_unedited_analysis_items(conn: Conn, user_id: UUID, option_id: UUID) -
 # AI calls
 
 
-def ai_used_since(conn: Conn, user_id: UUID, day: datetime, month: datetime) -> tuple[int, Decimal]:
-    """The number of calls since `day`, and the dollars since `month`, which started no later."""
+def ai_used_since(
+    conn: Conn, user_id: UUID, day: datetime, month: datetime, running: datetime
+) -> tuple[int, Decimal, Decimal]:
+    """The number of calls since `day`, and the dollars since `month`, which started no later.
+
+    The last are those of the dollars that belong to calls since `running` that have not ended.
+    """
     used = conn.execute(
-        "select count(*) filter (where created_at >= %s) as calls, coalesce(sum(cost_usd), 0) as dollars"
+        "select count(*) filter (where created_at >= %s) as calls, coalesce(sum(cost_usd), 0) as dollars,"
+        " coalesce(sum(cost_usd) filter (where duration_ms is null and created_at >= %s), 0) as running"
         " from ai_calls where user_id = %s and created_at >= %s",
-        [day, user_id, month],
+        [day, running, user_id, month],
     ).fetchone()
-    return used["calls"], used["dollars"]
+    return used["calls"], used["dollars"], used["running"]

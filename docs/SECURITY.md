@@ -10,7 +10,7 @@ Draft from FEAT-001, 2026-12-28. Reviewed before the beta (PHASES.md). Status sa
 | Passwords, Sign-in Sessions, email addresses | Neon's `neon_auth` tables |
 | Google refresh tokens | `google_connections`, `google_revocations`, encrypted |
 | Keys: `TOKEN_ENCRYPTION_KEY`, `AUDIT_HASH_KEY`, `NEON_AUTH_COOKIE_SECRET`, database passwords | Hosting environment only |
-| AI budget: 30 calls a day and $3 a month per user | To be enforced by the API from FEAT-003 on |
+| AI budget: 30 calls a day and $3 a month per user | Counted in `ai_calls`, enforced by the API |
 
 ## Where trust changes
 
@@ -60,11 +60,12 @@ Draft from FEAT-001, 2026-12-28. Reviewed before the beta (PHASES.md). Status sa
 
 | Threat | Defence | Status |
 |---|---|---|
-| A Calendar Event title or email tells the AI what to do | Such text is passed as marked data, never as instructions | planned, FEAT-003 EC-5 and FEAT-006 EC-5 |
-| The AI's answer changes user data | Answers are structured and validated. The user accepts before anything is saved | planned, FEAT-003 and FEAT-006 |
-| The AI's answer carries a script or a link that leaks data | Shown as plain text, no HTML or remote images | open, decide in FEAT-003 |
-| One user's data reaches another's prompt | Prompts are built only from rows read as that user | planned |
-| Someone burns the AI budget | Server-side limits per user | planned, FEAT-003 EC-4 |
+| Text in a Decision tells the AI what to do | User text goes only into the user's turn as JSON, never into the instructions. The answer must have the agreed shape | tested, FEAT-003 EC-5, with a stand-in for the AI. Evals with injections exist, not yet run on the real AI service |
+| A Calendar Event title or email tells the AI what to do | Such text is passed as marked data, never as instructions | planned, FEAT-006 EC-5 |
+| The AI's answer changes user data | Answers are structured and validated. Suggested Criteria are saved only when accepted. An analysis is saved at once: its scores are marked "AI estimate", and it never replaces what the user edited or filled in | tested, FEAT-003 REQ-015.a, REQ-016.c, REQ-017.c. Planned, FEAT-006 |
+| The AI's answer carries a script or a link that leaks data | Shown as plain text, no Markdown, HTML, links or remote images | built, FEAT-003 |
+| One user's data reaches another's prompt | Prompts are built only from rows read as that user | built, FEAT-003 |
+| Someone burns the AI budget | Server-side limits per user. Each call is counted at its highest cost before it is sent, one after the other | tested, FEAT-003 EC-4 |
 
 ## Check-in links
 

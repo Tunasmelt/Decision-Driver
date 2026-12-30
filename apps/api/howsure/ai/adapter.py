@@ -3,9 +3,9 @@
 A feature calls `prepare`, `send`, and then the `read_` function for its answer.
 """
 
+import asyncio
 import json
 import os
-import time
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -197,27 +197,41 @@ def prepare(feature: str, data: dict[str, Any]) -> Call:
     )
 
 
-def _received(call: Call) -> bytes:
-    """httpx limits only the wait for each part of the answer, so the whole is timed here."""
-    deadline = time.monotonic() + call.timeout
+async def _received(call: Call) -> bytes:
+    """httpx limits only each wait, so the whole is timed here. At the limit the connection is closed.
+
+    That needs asyncio: a thread that waits for the network can't be stopped.
+    """
+    sending = False
+
+    async def notice(event: str, info: dict[str, Any]) -> None:
+        nonlocal sending
+        # A proxy is first sent a CONNECT, which holds nothing for the AI.
+        if event.endswith(".send_request_headers.started") and info["request"].method == b"POST":
+            sending = True
+
     headers = {"authorization": f"Bearer {call.token}", "content-type": "application/json"}
-    timeout = httpx.Timeout(call.timeout, connect=CONNECT_SECONDS)
-    with httpx.stream("POST", call.url, content=call.body, headers=headers, timeout=timeout) as response:
-        if not response.is_success:
-            cost = Decimal(0) if response.status_code in NO_WORK_STATUSES else call.highest_cost
-            raise UnavailableError(f"HTTP {response.status_code}", cost)
-        content = bytearray()
-        for part in response.iter_bytes():
-            content += part
-            if time.monotonic() > deadline:
-                raise httpx.ReadTimeout("the whole answer took too long")
-        return bytes(content)
+    try:
+        async with (
+            asyncio.timeout(call.timeout),
+            httpx.AsyncClient(timeout=httpx.Timeout(None, connect=CONNECT_SECONDS)) as client,
+            client.stream(
+                "POST", call.url, content=call.body, headers=headers, extensions={"trace": notice}
+            ) as response,
+        ):
+            if not response.is_success:
+                cost = Decimal(0) if response.status_code in NO_WORK_STATUSES else call.highest_cost
+                raise UnavailableError(f"HTTP {response.status_code}", cost)
+            return await response.aread()
+    except TimeoutError as error:
+        kind = httpx.ReadTimeout if sending else httpx.ConnectTimeout
+        raise kind("the whole call took too long") from error
 
 
 def send(call: Call) -> Reply:
     """Takes up to `call.timeout` seconds, so no database transaction may be open."""
     try:
-        content = _received(call)
+        content = asyncio.run(_received(call))
     except NOT_SENT_ERRORS as error:
         raise UnavailableError(type(error).__name__) from error
     except httpx.HTTPError as error:

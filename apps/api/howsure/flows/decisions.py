@@ -280,11 +280,15 @@ def delete_option(user_id: UUID, decision_id: UUID, option_id: UUID) -> dict[str
 # Criteria
 
 
+def _check_room_for_a_criterion(others: int) -> None:
+    if others >= MOST_CRITERIA:
+        raise DecisionRuleError(f"A Decision can have {MOST_CRITERIA} Criteria at most.")
+
+
 def add_criterion(user_id: UUID, decision_id: UUID, fields: dict[str, Any]) -> dict[str, Any]:
     checked = checked_fields({"name": None, "weight": 3} | fields)
     with _changing(user_id, decision_id) as conn:
-        if len(store.list_criteria(conn, user_id, decision_id)) >= MOST_CRITERIA:
-            raise DecisionRuleError(f"A Decision can have {MOST_CRITERIA} Criteria at most.")
+        _check_room_for_a_criterion(len(store.list_criteria(conn, user_id, decision_id)))
         store.add(conn, "criteria", user_id, checked | {"decision_id": decision_id})
         return _opened(conn, user_id, decision_id)
 
@@ -366,7 +370,11 @@ def _reserve_ai_call(user_id: UUID, call: adapter.Call) -> UUID:
         profile = account_store.get_profile(conn, user_id)
         zone = ZoneInfo(profile["time_zone"] if profile and profile["time_zone"] else "UTC")
         used = store.ai_used_since(
-            conn, user_id, usage.today(now, zone).start, usage.this_month(now, zone).start
+            conn,
+            user_id,
+            usage.today(now, zone).start,
+            usage.this_month(now, zone).start,
+            now - usage.LONGEST_RUN,
         )
         if refusal := usage.refusal(*used, now, zone):
             raise AiLimitError(refusal.message, refusal.retry_after)
@@ -410,6 +418,7 @@ def suggest_criteria(user_id: UUID, decision_id: UUID) -> list[dict[str, Any]]:
     """Saves none of them."""
     decision = get_decision(user_id, decision_id)
     names = [criterion["name"] for criterion in decision["criteria"]]
+    _check_room_for_a_criterion(len(names))
     data = {field: decision[field] for field in ("title", "objective", "category")} | {"criteria": names}
     suggestions = _ask_ai(
         user_id, "criteria-suggestion", data, lambda text: adapter.read_suggestions(text, names)

@@ -56,8 +56,8 @@ export function Analysis({
   return (
     <Region title="Analysis">
       <p className="text-muted">
-        AI writes pros, cons, risks and more for each Option, and proposes scores. What you edit or fill in yourself
-        stays when you analyse again.
+        AI writes pros, cons, risks and more for each Option, and proposes scores. What you edit and the scores you
+        fill in stay when you analyse again. Empty scores are filled in.
       </p>
       <AskAi label="Analyse Options" busyLabel="Analysing Options…" ask={ask} />
       {parts.some(({ option, replaced }) => option.analysis.length + replaced.length > 0) &&

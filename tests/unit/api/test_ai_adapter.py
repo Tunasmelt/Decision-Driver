@@ -2,7 +2,9 @@
 
 import json
 import socket
+import threading
 import time
+from contextlib import ExitStack, suppress
 from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
@@ -191,6 +193,76 @@ def test_a_reply_that_does_not_come_in_time_keeps_the_highest_cost(ai, monkeypat
         adapter.send(call)
     assert time.monotonic() - started < 2
     assert raised.value.cost == call.highest_cost
+
+
+LIMIT = 0.5
+HEAD = b"HTTP/1.1 200 OK\r\ncontent-length: 1000\r\n\r\n"
+# What the service sends, each followed by a pause of 0.1 seconds. After the last one it is silent.
+SLOW = {
+    "trickling headers": [b"HTTP/1.1 200 OK\r\n", *[b"x-more: 1\r\n"] * 50],
+    "a first part and then silence": [HEAD + b"{"],
+    "a steady trickle": [HEAD, *[b"x"] * 50],
+    "silence": [],
+}
+
+
+def slow_service(listener: socket.socket, parts: list[bytes], closed: threading.Event) -> None:
+    connection, _ = listener.accept()
+    with connection, suppress(ConnectionError):
+        connection.settimeout(0.1)
+        for part in [*parts, *[b""] * 50]:
+            connection.sendall(part)
+            with suppress(TimeoutError):
+                while connection.recv(65536):
+                    pass
+                break
+        else:
+            return
+    closed.set()
+
+
+def time_until_unavailable(monkeypatch, address: str) -> tuple[float, Decimal, Decimal]:
+    """Seconds, the cost and the highest cost."""
+    feature = adapter.FEATURES["decision-analysis"]
+    monkeypatch.setitem(adapter.FEATURES, "decision-analysis", feature._replace(timeout=LIMIT))
+    monkeypatch.setenv("NEON_AI_GATEWAY_BASE_URL", address)
+    call = adapter.prepare("decision-analysis", DATA)
+    before = set(threading.enumerate())
+    started = time.monotonic()
+    with pytest.raises(UnavailableError) as raised:
+        adapter.send(call)
+    seconds = time.monotonic() - started
+    assert set(threading.enumerate()) <= before, "a thread stayed behind"
+    return seconds, raised.value.cost, call.highest_cost
+
+
+@pytest.mark.parametrize("how", SLOW)
+def test_a_slow_answer_ends_at_the_limit_and_closes_the_connection(ai, monkeypatch, how):
+    closed = threading.Event()
+    with socket.create_server(("127.0.0.1", 0)) as listener:
+        service = threading.Thread(target=slow_service, args=[listener, SLOW[how], closed])
+        service.start()
+        address = f"http://127.0.0.1:{listener.getsockname()[1]}"
+        seconds, cost, highest_cost = time_until_unavailable(monkeypatch, address)
+        assert closed.wait(1), "the connection stayed open"
+        service.join()
+    assert LIMIT <= seconds < LIMIT + 1
+    assert cost == highest_cost
+
+
+@pytest.mark.parametrize("scheme", ["http", "https"])
+def test_a_slow_connection_ends_at_the_limit_and_costs_nothing(ai, monkeypatch, scheme):
+    """With http nobody accepts the connection. With https it is there, but the handshake gets no answer."""
+    with socket.create_server(("127.0.0.1", 0), backlog=0) as listener, ExitStack() as waiting:
+        if scheme == "http":
+            for _ in range(4):  # More than the listener holds.
+                other = waiting.enter_context(socket.socket())
+                other.setblocking(False)
+                other.connect_ex(listener.getsockname())
+        address = f"{scheme}://127.0.0.1:{listener.getsockname()[1]}"
+        seconds, cost, _ = time_until_unavailable(monkeypatch, address)
+    assert LIMIT <= seconds < LIMIT + 1
+    assert cost == 0
 
 
 # Validation
